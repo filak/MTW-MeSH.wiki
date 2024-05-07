@@ -128,6 +128,8 @@ Extract translation data from MeSH XML as N-triples dataset using **mesh-xml2trx
 3. Create Fuseki search index
    
     Go to your <**FUSEKI_DATA_DIR**>
+
+        cd %FUSEKI_BASE%
    
     Run the indexation:
     
