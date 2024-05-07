@@ -95,9 +95,9 @@ setx /M FUSEKI_BASE d:\apache-jena-data
 
     MTW_HOME  <MTW_HOME_DIR>
 
-    Open **CMD** and run:
+    Open **CMD** and run (change the X.X.X to the current version):
 
-        setx /M MTW_HOME C:\Programs\...\dist  
+        setx /M MTW_HOME C:\Programs\MTW-X.X.X  
 
     Append to your PATH variable:
 
