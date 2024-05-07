@@ -107,11 +107,9 @@ setx /M FUSEKI_BASE d:\apache-jena-data
 
         set-mtw-admin --login <YOUR_ADMIN_LOGIN> --pwd <YOUR_ADMIN_PASSWORD>
 
-5. Create the **management database**
-    
-    Go to  <**MTW_HOME_DIR**>\instance\db
-    
-    Open **CMD** and run:
+5. Create the **management database** - open **CMD** and run:
+
+        cd %MTW_HOME%\instance\db
 
         sqlite3 mtw.db < mtw_schema.sql
 
