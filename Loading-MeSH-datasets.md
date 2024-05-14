@@ -51,7 +51,7 @@ Display help - open CMD and run:
      mesh-trx2nt -h
 
 ```
-usage: mesh-trx2nt inputFile meshxPrefix [options]
+usage: mesh-trx2nt inputFile langcode meshxPrefix [options]
 
 Extracting translation dataset from NLM UMLS text file [trans_only_2023_expanded.txt]
 
