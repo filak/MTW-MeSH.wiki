@@ -61,6 +61,12 @@ Development of MTW has been possible thanks to other open source projects, notab
 
 # Production deployment
 
+## Docker
+
+There is a Docker container https://github.com/Inserm-IST/MTW-MeSH-Docker - big thanks to @JulienBacquart 
+
+## Windows
+
 * Install [Fuseki service](https://github.com/filak/MTW-MeSH/wiki/Running-Fuseki-server#for-productiondeployment)
 * Install [MTW services](https://github.com/filak/MTW-MeSH/wiki/Running-MTW-as-a-service)
 * Setup a web server with a reverse proxy - see [Web server config](https://github.com/filak/MTW-MeSH/wiki/Web-server-config) examples
