@@ -4,9 +4,13 @@
 
 MTW stands for **Medical Subject Headings Translation Workflow**
 
-# MTW app
+# MTW App
 
-NLM has deprecated its legacy *MeSH Translation Maintenance System* (MTMS) by the end of 2018 leaving the translating organizations virtually empty-handed. Fortunately NLM provides a [linked data](https://id.nlm.nih.gov/mesh/) representation of the MeSH vocabulary, so the open source application for supporting the MeSH translation has been developed for the ***National Medical Library*** (**[NML](https://nlk.cz)**, Prague, Czech Republic). The MTW app has been used **in production since January 2019**.
+NLM has deprecated its legacy *MeSH Translation Maintenance System* (MTMS) by the end of 2018 leaving the translating organizations virtually empty-handed. Fortunately NLM provides a [linked data](https://id.nlm.nih.gov/mesh/) representation of the MeSH vocabulary, so the open source application for supporting the MeSH translation has been developed for the ***National Medical Library*** (**[NML](https://nlk.cz)**, Prague, Czech Republic). The MTW App has been used **in production since January 2019**. 
+
+The MTW App is also being used at ***French Biomedical Research Institute*** [Inserm](https://inserm.fr/en).
+
+
 
 ## Advantages of using RDF
 
