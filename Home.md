@@ -10,8 +10,6 @@ NLM has deprecated its legacy *MeSH Translation Maintenance System* (MTMS) by th
 
 The MTW App is also being used at ***French Biomedical Research Institute*** [Inserm](https://inserm.fr/en).
 
-
-
 ## Advantages of using RDF
 
 * implementation of MeSH complex structures & relations without tables/schemas mapping
@@ -67,7 +65,7 @@ Development of MTW has been possible thanks to other open source projects, notab
 
 ## Docker
 
-There is a Docker container https://github.com/Inserm-IST/MTW-MeSH-Docker - big thanks to [@JulienBacquart](https://github.com/JulienBacquart)
+There is a Docker container available - https://github.com/Inserm-IST/MTW-MeSH-Docker - big thanks to [@JulienBacquart](https://github.com/JulienBacquart)
 
 ## Windows
 
