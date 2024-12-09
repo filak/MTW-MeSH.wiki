@@ -26,6 +26,10 @@ https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh.ttl
 
 Download the official MeSH RDF dataset **mesh.nt.gz** at https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/
 
+To be sure which version to download better use https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/YYYY/ - ie. 
+
+https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/
+
 > You might use **curl** tool for downloading
 
     curl https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/mesh.nt.gz --ssl-no-revoke -O
