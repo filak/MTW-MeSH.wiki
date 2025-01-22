@@ -2,7 +2,7 @@
 
 ## Apache Jena/Fuseki installation
 
-Jena 4 requires Java 11 JRE. Jena 5 requires Java 17, or a later version of Java.
+Jena 5 requires Java 17, or a later version of Java.
 
 > We use https://adoptopenjdk.net/
 
@@ -43,11 +43,11 @@ setx /M FUSEKI_BASE d:\apache-jena-data
 
     Change:
       
-        java -Xmx1200M -jar fuseki-server.jar %*
+        java -Xmx4G -cp fuseki-server.jar org.apache.jena.fuseki.main.cmds.FusekiServerCmd %*
         
-    to (use 4096 MB or more):
+    to (use 4 GB or more):
         
-        java -Xmx8192M -jar %FUSEKI_HOME%\fuseki-server.jar %*
+        java -Xmx8G-jar %FUSEKI_HOME%\fuseki-server.jar %*
 
 7. Test the installation - open **CMD** and run:
  
