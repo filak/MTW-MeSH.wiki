@@ -153,9 +153,13 @@ and make sure the <**mesh**> directories under datatabases and indexes dirs are 
 
         tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh %FUSEKI_BASE%/backups/mesh_YYYY-MM-DD_....nq.gz
 
-    Create the search index - run:
+    Create the search index - Jena v4 - run:
 
         java -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/mesh.ttl
+
+    Create the search index - Jena v5+ - run: 
+    
+        java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/mesh.ttl
 
 4. Start your Fuseki instance
 
