@@ -4,7 +4,7 @@
 
 Jena 5 requires Java 17, or a later version of Java.
 
-> We use https://adoptopenjdk.net/
+> We use https://adoptium.net/ LTS releases
 
 * Test the installation - open **CMD** and run:
 
