@@ -75,7 +75,6 @@ The **meshxPrefix** parameter **MUST be the same** as the **TARGET_NS** value in
     
      mesh-trx2nt trans_only_2023_extended.txt fr http://id.mesh.fr/ 
 
-
 ### Convert the official MTMS XML file - OBSOLETE ###
 
 Download your ***.xml** translation file at
@@ -131,9 +130,13 @@ Extract translation data from MeSH XML as N-triples dataset using **mesh-xml2trx
 
         cd %FUSEKI_BASE%
    
-    Run the indexation:
+    Run the indexation - Jena v4:
     
         java -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/mesh.ttl
+
+    Run the indexation - Jena v5+: 
+    
+        java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/mesh.ttl
     
 4. [Start Fuseki server](https://github.com/filak/MTW-MeSH/wiki/Running-Fuseki-server) instance
 
