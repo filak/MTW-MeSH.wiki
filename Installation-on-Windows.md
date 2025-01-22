@@ -32,7 +32,7 @@ Jena 5 requires Java 17, or a later version of Java.
 setx /M JENAROOT c:\Programs\apache-jena-5.3.0
 setx /M JENA_HOME c:\Programs\apache-jena-5.3.0
 setx /M FUSEKI_HOME c:\Programs\apache-jena-fuseki-5.3.0
-setx /M FUSEKI_BASE d:\apache-jena-data
+setx /M FUSEKI_BASE d:\data\jena
  ```
 
 5. Add to your **PATH** variable
