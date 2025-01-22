@@ -59,6 +59,9 @@ Language tag is used for non-english literal values ie. @cs
 
 **mesht:term** - Concept property
 
+**mesht:sourceNote** - Concept property
+- information sources used for the translation
+
 *_mesht:translatorsNote_ - Concept/Descriptor property 
 - custom translators non-public/internal note
 
