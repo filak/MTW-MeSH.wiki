@@ -4,7 +4,7 @@
 
 Use **Jena 4.10** release which requires Java 8, or a later version of Java - we use https://adoptium.net/ LTS releases
 
-* Test the installation - open **CMD** and run:
+* Check the Java installation - open **CMD** and run:
 
         java -version
 
