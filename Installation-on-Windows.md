@@ -32,14 +32,21 @@ Requires Java 17, or a later version of Java
     FUSEKI_HOME  <FUSEKI_HOME_DIR>    
     FUSEKI_BASE  <FUSEKI_DATA_DIR>
    
-    - open **CMD** and run:
+    - open **CMD** and run according to your Jena version:
  
 ```
 setx /M JENAROOT c:\Programs\apache-jena-4.10.0
 setx /M JENA_HOME c:\Programs\apache-jena-4.10.0
 setx /M FUSEKI_HOME c:\Programs\apache-jena-fuseki-4.10.0
-setx /M FUSEKI_BASE d:\data\jena
- ```
+setx /M FUSEKI_BASE d:\data\jena4
+```
+> You need to reimport and reindex all datasets when upgrading from Jena 4 to Jena 5 !
+```
+setx /M JENAROOT c:\Programs\apache-jena-5.3.0
+setx /M JENA_HOME c:\Programs\apache-jena-5.3.0
+setx /M FUSEKI_HOME c:\Programs\apache-jena-fuseki-5.3.0
+setx /M FUSEKI_BASE d:\data\jena5
+```
 
 5. Add to your **PATH** variable
 
