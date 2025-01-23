@@ -2,9 +2,11 @@
 
 Jena assembler config file <**MTW_HOME_DIR**>/instance/conf/mesh.ttl **MUST BE** set up properly ! 
 
-Jena 4 - https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh_Jena4.ttl
+### Jena 4
+https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh_Jena4.ttl
 
-Jena 5 - https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh_Jena5.ttl
+### Jena 5
+https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh_Jena5.ttl
 
 Copy the file to <**MTW_HOME_DIR**>/instance/conf/ and rename it as **mesh.ttl**
 
@@ -28,7 +30,9 @@ Adjust the paths in **mesh.ttl** to your <**FUSEKI_DATA_DIR**>
 
 ## Get the official MeSH RDF dataset ##
 
-Download the official MeSH RDF dataset **mesh.nt.gz** at https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/
+Download the official MeSH RDF dataset **mesh.nt.gz** from https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/
+
+** THIS Section will be updated **
 
 > You might use **curl** tool for downloading
 
