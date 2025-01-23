@@ -32,7 +32,7 @@ Adjust the paths in **mesh.ttl** to your <**FUSEKI_DATA_DIR**>
 
 Download the official MeSH RDF dataset **mesh.nt.gz** from https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/
 
-** THIS Section will be updated **
+**! THIS Section will be updated SOON !**
 
 > You might use **curl** tool for downloading
 
