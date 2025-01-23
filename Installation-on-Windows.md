@@ -53,7 +53,7 @@ setx /M FUSEKI_BASE d:\data\jena
         
     to (use 4 GB or more):
         
-        java -Xmx8G-jar %FUSEKI_HOME%\fuseki-server.jar %*
+        java -Xmx8G -jar %FUSEKI_HOME%\fuseki-server.jar %*
 
 7. Test the installation - open **CMD** and run:
  
