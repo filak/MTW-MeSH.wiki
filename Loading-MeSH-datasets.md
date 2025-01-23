@@ -2,9 +2,13 @@
 
 Jena assembler config file <**MTW_HOME_DIR**>/instance/conf/mesh.ttl **MUST BE** set up properly ! 
 
-https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh.ttl
+Jena 4 - https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh_Jena4.ttl
 
-* Adjust the paths in **mesh.ttl** to your <**FUSEKI_DATA_DIR**>
+Jena 5 - https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh_Jena5.ttl
+
+Copy the file to <**MTW_HOME_DIR**>/instance/conf/ and rename it as **mesh.ttl**
+
+Adjust the paths in **mesh.ttl** to your <**FUSEKI_DATA_DIR**>
 
 > **Use forward slashes**
 
