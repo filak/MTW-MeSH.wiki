@@ -6,12 +6,11 @@
 
 4. **BACKUP** your <**mesh**> dataset using Fuseki interface
 
-5. Validate the backup and the official MeSH RDF dataset - run:
+5. Validate ALL the RDF datasets - run:
 
     > No output = data is OK
     
-        riot --validate mesh_YYYY-MM-DD_....nt.gz
-        riot --validate mesh.nt.gz
+        riot --validate *.gz
 
 6. Extract the translation from the backup using **mesh-nt2trx** tool - run:
     
