@@ -47,13 +47,13 @@ The only official MeSH 2025 RDF datasets available are here: https://nlmpubs.nlm
 - these are not the complete datasets - obsolete/inactive items are missing - no meshv:active triples are present
 - this is the "name-spaced" version - prefix http://id.nlm.nih.gov/mesh/2025/  
 
-The information about MeSH item status is vital - both for the translation process and for functional MTW outputs/exports. There are existing data workflows for updating obsolete MeSH descriptors etc which rely on active/inactive status.
+The information about MeSH item status is vital - both for the translation process and for functional MTW outputs/exports. There are existing data workflows for updating obsolete MeSH items etc which rely on active/inactive status being available.
 
 So what can be done in this situation ? Let's try create the most complete MeSH 2025 RDF version.
 
-> You can follow this guide or skip it and just [download the final files](https://drive.google.com/drive/folders/1BuZZFb1jsFEG699QqmNYRvBZ745-RnfY) 
+> You can follow this guide or skip it and just [download the final files](https://drive.google.com/drive/folders/1BuZZFb1jsFEG699QqmNYRvBZ745-RnfY) - **mesh.nt.gz** and **mesh2024_inactive.nt**
 
-### Step 1: Get the MeSH 2025 RDF without the year namespaced prefix - mesh.nt.gz
+### Step 1: Get the MeSH 2025 RDF without the year name-spaced prefix - mesh.nt.gz
 
 Download all the official MeSH 2025 XML files [here](https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/) and produce the RDF dataset **mesh.nt.gz** with https://github.com/HHS/meshrdf script - no year in the namespace (!)  
 
@@ -63,13 +63,16 @@ Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/mesh2025.nt.gz a
 
       py update-ns.py mesh2025.nt.gz http://id.nlm.nih.gov/mesh/2025/ http://id.nlm.nih.gov/mesh/ mesh.nt.gz
 
-### Step 2: Create the inactive items dataset
+### Step 2: Create the inactive items dataset - mesh2024_inactive.nt
 
 Download the complete MeSH 2024 dataset mesh.nt.gz - save it as **mesh2024_full.nt.gz ** and extract the inactive items using Jena tool arq with [this query](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-inactive.sparql):
 
       arq --data=mesh2024_full.nt.gz --query=mesh-inactive.sparql > mesh2024_inactive.nt
 
-### Step 3: Copy the two created files **mesh.nt.gz** and **mesh2024_inactive.nt** to your <**IMPORT**> directory
+### Step 3: Copy the two created files to your <**IMPORT**> directory
+
+- **mesh.nt.gz**
+- **mesh2024_inactive.nt**
           
 ## Get the translation RDF dataset ##
 
