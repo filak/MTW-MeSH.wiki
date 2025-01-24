@@ -40,7 +40,7 @@ setx /M JENA_HOME c:\Programs\apache-jena-4.10.0
 setx /M FUSEKI_HOME c:\Programs\apache-jena-fuseki-4.10.0
 setx /M FUSEKI_BASE d:\data\jena4
 ```
-> You need to **reindex all datasets** when upgrading from Jena 4 to Jena 5 !
+> You need to **rebuild all indexes** when upgrading from Jena 4 to Jena 5 !
 ```
 setx /M JENAROOT c:\Programs\apache-jena-5.3.0
 setx /M JENA_HOME c:\Programs\apache-jena-5.3.0
