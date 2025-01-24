@@ -66,6 +66,8 @@ Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/mesh2025.nt.gz a
 
 ### Step 2: Create the inactive items dataset - mesh2024_inactive.nt
 
+> Fortunately there were no deleted main headings according to the UMLS MeSH 2025 reports - so we can use the last year complete dataset.
+
 Download the complete MeSH 2024 dataset mesh.nt.gz - save it as **mesh2024_full.nt.gz** and extract the inactive items using Jena tool arq with [this query](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-inactive.sparql):
 
       arq --data=mesh2024_full.nt.gz --query=mesh-inactive.sparql > mesh2024_inactive.nt
