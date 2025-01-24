@@ -40,14 +40,14 @@ Download the official MeSH RDF dataset **mesh.nt.gz** from https://nlmpubs.nlm.n
 
 The mesh.nt.gz currently available is **still the MeSH 2024 version** - hash c9ef004de88b9201b84f90aad2966bfd067af799
 
-And despite several efforts (https://github.com/HHS/meshrdf/issues/212#issuecomment-2539919254) to get some information when the full RDF dataset for MeSH 2025 version will be made available (if at all) - NLM stays silent. Also the release notes are outdated https://hhs.github.io/meshrdf/release-notes
+And despite several efforts (https://github.com/HHS/meshrdf/issues/212#issuecomment-2539919254) to get some information when the full RDF dataset for MeSH 2025 version will be made available (if at all) - NLM stays silent. Also the [release notes](https://hhs.github.io/meshrdf/release-notes) are outdated.
 
-The only official MeSH 2025 RDF datasets available are here: https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/ - but:
+The only official MeSH 2025 RDF datasets available are here https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/ - BUT:
 
 - these are not the complete datasets - obsolete/inactive items are missing - no meshv:active triples are present
 - this is the "name-spaced" version - prefix http://id.nlm.nih.gov/mesh/2025/  
 
-The information about MeSH item status is vital - both for the translation process and for functional MTW outputs/exports. There are existing data workflows for updating obsolete MeSH items etc which rely on active/inactive status being available.
+**The information about MeSH item status is vital - both for the translation process and for functional MTW outputs/exports. There are existing data workflows for updating obsolete MeSH items etc which rely on active/inactive status being available.**
 
 So what can be done in this situation ? Let's try create the most complete MeSH 2025 RDF version.
 
