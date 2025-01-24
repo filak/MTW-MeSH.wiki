@@ -59,8 +59,14 @@ setx /M FUSEKI_BASE d:\data\jena5
         java -Xmx4G -cp fuseki-server.jar org.apache.jena.fuseki.main.cmds.FusekiServerCmd %*
         
     to (use 4 GB or more):
+
+    Jena 4 
+
+        java -Xmx4G -jar %FUSEKI_HOME%\fuseki-server.jar %*
+
+    Jena 5 
         
-        java -Xmx8G -jar %FUSEKI_HOME%\fuseki-server.jar %*
+        java --add-modules jdk.incubator.vector -Xmx4G -jar %FUSEKI_HOME%\fuseki-server.jar %*
 
 7. Test the installation - open **CMD** and run:
  
