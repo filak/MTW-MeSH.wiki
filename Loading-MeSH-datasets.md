@@ -36,7 +36,8 @@ Download the official MeSH RDF dataset **mesh.nt.gz** from https://nlmpubs.nlm.n
 
     curl https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/mesh.nt.gz --ssl-no-revoke -O
 
-### ! IMPORTANT NOTICE: As of this writing - Jan 2025 - the above is no longer true !
+### ! IMPORTANT NOTICE !
+**As of this writing - Jan 2025 - the above is no longer true.**
 
 The mesh.nt.gz currently available is **still the MeSH 2024 version** - hash c9ef004de88b9201b84f90aad2966bfd067af799
 
