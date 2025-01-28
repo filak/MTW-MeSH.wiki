@@ -70,7 +70,9 @@ Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/mesh2025.nt.gz a
 
 Download the complete MeSH 2024 dataset mesh.nt.gz - save it as **mesh2024_full.nt.gz** and extract the inactive items using Jena tool arq with [this query](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-inactive.sparql):
 
-      arq --data=mesh2024_full.nt.gz --query=mesh-inactive.sparql > mesh2024_inactive.nt
+      arq --data=mesh2024_full.nt.gz --query=mesh-inactive.sparql > mesh2024_inactive.ttl
+
+      riot --output=N-TRIPLES mesh2024_inactive.ttl > mesh2024_inactive.nt
 
 ### Step 3: Copy the two created files to your <**IMPORT**> directory
 
