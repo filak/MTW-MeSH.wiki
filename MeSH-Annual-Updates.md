@@ -47,7 +47,7 @@ For better understanding all the data changes it is recommended to upload some o
 
       DescriptorUI;ConceptUI;Language;Term Type;String;ScopeNote;Change Type;Browser;MTW;TrxTerm;TrxNotes
 
-- changed_marked.txt => **MH_Changed** list - after adding [Fx columns](https://github.com/filak/MTW-MeSH/wiki/MeSH-Annual-Updates/_edit#functions-fx-for-additional-columns) select values for **ChangeType** filter: **UPDATED_MH, UPDATED_MH/UPDATED_ScopeNote, DELETED_ROW, NEW_ROW**
+- changed_marked.txt => **MH_Changed** list - after adding [Fx columns](https://github.com/filak/MTW-MeSH/wiki/MeSH-Annual-Updates/_edit#functions-fx-for-additional-columns) select values for **ChangeType** filter: **UPDATED_MH, UPDATED_MH/UPDATED_ScopeNote, UPDATED_ScopeNote, DELETED_ROW, NEW_ROW**
 
       DescriptorUI;ConceptUI;Language;Term Type;String;TermUI;ScopeNote;Tree;Change Type;Browser;MTW;TrxTerm;TrxNotes
 
