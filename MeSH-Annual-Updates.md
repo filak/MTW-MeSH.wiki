@@ -32,7 +32,7 @@
 
 NML Bethesda distributes the UMLS MeSH exports as CSV text files usually in autumn.
 
-For better understanding all the data changes it is recommended to upload some of the files to Google Drive sheets.
+For better understanding all the data changes it is recommended to upload some of the files to Google Drive sheets and share it with the translating team.
 
 1. Create a sheet in your Google Drive - ie. **MeSH_UMLS_YYYY**
 
