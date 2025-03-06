@@ -69,7 +69,7 @@ Add filters - Data > Add filter
 
 # Translation strategy
 
-You can use the following strategy to prioritize the work on the translation (in combination with the MTW Dashboard):
+You can use the following strategy to prioritize the work on the translation (in combination with the [MTW Dashboard](https://raw.githubusercontent.com/filak/MTW-MeSH/master/screenshots/mtw-man-intro.png)):
 
 1. MH_New - Term Type MH - translate main heading term (and scope note if applicable)
 2. MH_New - Term Type PEP - translate terms
