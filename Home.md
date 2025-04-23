@@ -4,6 +4,8 @@
 
 MTW stands for **Medical Subject Headings Translation Workflow** application.
 
+Annual versions of the Czech translation of MeSH are published in RDF format at https://github.com/NLK-NML/MeSH-CZ-RDF
+
 # MTW App
 
 NLM has deprecated its legacy *MeSH Translation Maintenance System* (MTMS) by the end of 2018 leaving the translating organizations virtually empty-handed. Fortunately NLM provides a [linked data](https://id.nlm.nih.gov/mesh/) representation of the MeSH vocabulary, so the open source application for supporting the MeSH translation has been developed for ***National Medical Library*** (**[NML](https://nlk.cz)**, Prague, Czech Republic). The MTW App has been used **in production since January 2019**. 
