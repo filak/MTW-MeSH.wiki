@@ -9,13 +9,13 @@ PREFIX **meshx:** \<configurable for each target language>
 
 PREFIX **mesht:** \<http\://www.medvik.cz/schema/mesh/vocab/#>
 
-See [mesh.ttl](https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh.ttl)
+See [mesh_Jena5.ttl](https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh_Jena5.ttl)
 
 ## Predicates
 
 Language tag is used for non-english literal values ie. @cs
 
-> \* denotes custom predicates - otherwise a property has the same definition and usage as the [official meshv:predicates](https://hhs.github.io/meshrdf/predicates)
+> \* Denotes custom predicates - otherwise a property has the same definition and usage as the [official meshv:predicates](https://hhs.github.io/meshrdf/predicates)
 
 **mesht:active** - Custom Concept/Terms property 
 - present only when Concept/Term has been deleted - always: false
