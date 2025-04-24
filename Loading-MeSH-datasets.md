@@ -70,7 +70,7 @@ Run the script tools/mesh-inactive-get.py to download the inactive triples:
 
      py tools/mesh-inactive-get.py
 
-## Step 3: Merge the files - mesh_complete.nt
+## Step 3: Merge and gzip the files - mesh_complete.nt.gz
 
 Move the mesh_inactive.ttl and mesh.nt.gz files into a directory and run: 
 
