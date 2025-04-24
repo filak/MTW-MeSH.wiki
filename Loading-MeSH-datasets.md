@@ -48,7 +48,7 @@ The only official MeSH 2025 RDF datasets available are https://nlmpubs.nlm.nih.g
 - these are not the complete datasets - obsolete/inactive items are missing - no meshv:active triples are present
 - this is the "name-spaced" version - prefix http://id.nlm.nih.gov/mesh/**2025**/  
 
-**The information about MeSH items status is vital - for the translation process and for functional MTW outputs/exports and for publishing the data as RDF. There are also existing data workflows for updating obsolete MeSH items etc which rely on active/inactive status being available.**
+**The information about MeSH items status is vital both for the translation process/distribution and for publishing the translation data as RDF. There are also existing data workflows for updating obsolete MeSH items etc which rely on active/inactive status being available.**
 
 So what can be done in this situation? Let's try create the complete MeSH RDF version.
 
