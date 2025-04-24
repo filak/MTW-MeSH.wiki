@@ -79,9 +79,9 @@ Download the complete MeSH 2024 dataset mesh.nt.gz - save it as **mesh2024_full.
 
        riot --output=N-TRIPLES mesh_inactive.ttl mesh.nt.gz > mesh_complete.nt
 
-## Step 4: Copy the complete MeSH file to your <**IMPORT**> directory
+## Step 4: Copy and gzip the complete file as mesh_complete.nt.gz to your <**IMPORT**> directory
 
-And continue to [Import the RDF datasets](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets) section.
+Continue to [Import the RDF datasets](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets) section.
           
 # Get the translation RDF dataset
 
