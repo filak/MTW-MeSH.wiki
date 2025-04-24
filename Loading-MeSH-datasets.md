@@ -76,7 +76,7 @@ Move the mesh_inactive.ttl and mesh.nt.gz files into a directory and run:
 
      riot --output=N-TRIPLES mesh_inactive.ttl mesh.nt.gz > mesh_complete.nt
 
-## Step 4: Copy and gzip the complete file as mesh_complete.nt.gz to your <**IMPORT**> directory
+Copy and gzip the complete file as **mesh_complete.nt.gz** to your <**IMPORT**> directory
 
 Continue to [Import the RDF datasets](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets) section.
           
