@@ -37,26 +37,26 @@ Download the official MeSH RDF dataset **mesh.nt.gz** from https://nlmpubs.nlm.n
     curl https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/mesh.nt.gz --ssl-no-revoke -O
 
 ## ! IMPORTANT NOTICE !
-**As of this writing - Jan 2025 - the above is no longer true.**
+**As of this writing - January 2025 - the above is no longer true.**
 
-The mesh.nt.gz currently available is **still the MeSH 2024 version** - hash c9ef004de88b9201b84f90aad2966bfd067af799
+The mesh.nt.gz currently available at the root of https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/ is **still the MeSH 2024 version** - hash c9ef004de88b9201b84f90aad2966bfd067af799
 
-And despite several efforts (https://github.com/HHS/meshrdf/issues/212#issuecomment-2539919254) to get some information when the full RDF dataset for MeSH 2025 version will be made available (if at all) - NLM stays silent. Also the [release notes](https://hhs.github.io/meshrdf/release-notes) are outdated.
+And despite several efforts (https://github.com/HHS/meshrdf/issues/212#issuecomment-2539919254) to get some information when (if at all) the full RDF dataset for MeSH 2025 version will be available (if at all) - NLM stays silent. Also the [release notes](https://hhs.github.io/meshrdf/release-notes) are outdated.
 
-The only official MeSH 2025 RDF datasets available are here https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/ - BUT:
+The only official MeSH 2025 RDF datasets available are https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/ - BUT:
 
 - these are not the complete datasets - obsolete/inactive items are missing - no meshv:active triples are present
-- this is the "name-spaced" version - prefix http://id.nlm.nih.gov/mesh/2025/  
+- this is the "name-spaced" version - prefix http://id.nlm.nih.gov/mesh/**2025**/  
 
-**The information about MeSH item status is vital - both for the translation process and for functional MTW outputs/exports. There are existing data workflows for updating obsolete MeSH items etc which rely on active/inactive status being available.**
+**The information about MeSH items status is vital - both for the translation process and for functional MTW outputs/exports. There are existing data workflows for updating obsolete MeSH items etc which rely on active/inactive status being available.**
 
-So what can be done in this situation ? Let's try create the most complete MeSH 2025 RDF version.
+So what can be done in this situation? Let's try create the complete MeSH RDF version.
 
-> You can follow this guide or skip it and just [download the final files](https://drive.google.com/drive/folders/1BuZZFb1jsFEG699QqmNYRvBZ745-RnfY) - **mesh.nt.gz** and **mesh2024_inactive.nt**
+> You can follow this guide or just skip it and [download the complete MeSH file](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/) - **mesh_complete.nt.gz**
 
 ## Step 1: Get the MeSH RDF without the year name-spaced prefix - mesh.nt.gz
 
-Download all the official MeSH XML files [here](https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/) and produce the RDF dataset **mesh.nt.gz** with https://github.com/HHS/meshrdf script - no year in the namespace (!)  
+Download all the official MeSH XML files [here](https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/) and produce the RDF dataset **mesh.nt.gz** with https://github.com/HHS/meshrdf script - make sure there is no year in the namespace (!)  
 
 OR
 
@@ -64,20 +64,24 @@ Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/mesh2025.nt.gz a
 
       py update-ns.py mesh2025.nt.gz http://id.nlm.nih.gov/mesh/2025/ http://id.nlm.nih.gov/mesh/ mesh.nt.gz
 
-## Step 2: Create the inactive items dataset - mesh2024_inactive.nt
+## Step 2: Create the inactive items dataset - mesh_inactive.nt
 
 > Fortunately there were no deleted main headings according to the UMLS MeSH 2025 reports - so we can use the last year complete dataset.
 
 Download the complete MeSH 2024 dataset mesh.nt.gz - save it as **mesh2024_full.nt.gz** and extract the inactive items using Jena tool arq with [this query](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-inactive.sparql):
 
-      arq --data=mesh2024_full.nt.gz --query=mesh-inactive.sparql > mesh2024_inactive.ttl
+      arq --data=mesh2024_full.nt.gz --query=mesh-inactive.sparql --format=N-TRIPLES > mesh_inactive.nt
 
-      riot --output=N-TRIPLES mesh2024_inactive.ttl > mesh2024_inactive.nt
-
-## Step 3: Copy the two created files to your <**IMPORT**> directory
+## Step 3: Merge the files into **mesh_complete.nt**
 
 - **mesh.nt.gz**
-- **mesh2024_inactive.nt**
+- **mesh_inactive.ttl**
+
+riot --output=N-TRIPLES mesh_inactive.ttl mesh.nt.gz > mesh_complete.nt
+
+## Step 4: Copy the complete MeSH file to your <**IMPORT**> directory
+
+and continue to Import the RDF datasets
           
 # Get the translation RDF dataset
 
@@ -187,7 +191,7 @@ Extract translation data from MeSH XML as N-triples dataset using **mesh-xml2trx
     
 4. [Start Fuseki server](https://github.com/filak/MTW-MeSH/wiki/Running-Fuseki-server) instance
 
-# Loading data from a backup
+# Load data from a backup
 
 1. **Stop MTW services**
 
