@@ -2,10 +2,10 @@
 
 Jena assembler config file <**MTW_HOME_DIR**>/instance/conf/mesh.ttl **MUST BE** set up properly ! 
 
-## Jena 4
+**Jena 4**
 https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh_Jena4.ttl
 
-## Jena 5
+**Jena 5**
 https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh_Jena5.ttl
 
 Copy the file to <**MTW_HOME_DIR**>/instance/conf/ and rename it as **mesh.ttl**
@@ -66,7 +66,7 @@ Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/mesh2025.nt.gz a
 
 ## Step 2: Create the inactive items dataset - mesh_inactive.ttl
 
-Run the script tools/mesh-inactive-get.py to download the inactive triples:
+Run the script [tools/mesh-inactive-get.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-inactive-get.py) to download the inactive triples:
 
      py tools/mesh-inactive-get.py
 
