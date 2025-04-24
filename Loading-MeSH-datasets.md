@@ -124,7 +124,7 @@ The **meshxPrefix** parameter **MUST be the same** as the **TARGET_NS** value in
     
      mesh-trx2nt trans_only_2023_extended.txt fr http://id.mesh.fr/ 
 
-### Convert the official MTMS XML file - OBSOLETE ###
+### OBSOLETE! Convert the official MTMS XML file ###
 
 Download your ***.xml** translation file at
     
