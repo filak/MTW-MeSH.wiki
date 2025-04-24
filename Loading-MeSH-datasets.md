@@ -1,11 +1,11 @@
-## Before any data loading ##
+# Before any data loading
 
 Jena assembler config file <**MTW_HOME_DIR**>/instance/conf/mesh.ttl **MUST BE** set up properly ! 
 
-### Jena 4
+## Jena 4
 https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh_Jena4.ttl
 
-### Jena 5
+## Jena 5
 https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh_Jena5.ttl
 
 Copy the file to <**MTW_HOME_DIR**>/instance/conf/ and rename it as **mesh.ttl**
@@ -28,7 +28,7 @@ Adjust the paths in **mesh.ttl** to your <**FUSEKI_DATA_DIR**>
 
     <**FUSEKI_DATA_DIR**>/configuration/
 
-## Get the official MeSH RDF dataset ##
+# Get the official MeSH RDF dataset
 
 Download the official MeSH RDF dataset **mesh.nt.gz** from https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/
 
@@ -36,7 +36,7 @@ Download the official MeSH RDF dataset **mesh.nt.gz** from https://nlmpubs.nlm.n
 
     curl https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/mesh.nt.gz --ssl-no-revoke -O
 
-### ! IMPORTANT NOTICE !
+## ! IMPORTANT NOTICE !
 **As of this writing - Jan 2025 - the above is no longer true.**
 
 The mesh.nt.gz currently available is **still the MeSH 2024 version** - hash c9ef004de88b9201b84f90aad2966bfd067af799
@@ -54,9 +54,9 @@ So what can be done in this situation ? Let's try create the most complete MeSH 
 
 > You can follow this guide or skip it and just [download the final files](https://drive.google.com/drive/folders/1BuZZFb1jsFEG699QqmNYRvBZ745-RnfY) - **mesh.nt.gz** and **mesh2024_inactive.nt**
 
-### Step 1: Get the MeSH 2025 RDF without the year name-spaced prefix - mesh.nt.gz
+## Step 1: Get the MeSH RDF without the year name-spaced prefix - mesh.nt.gz
 
-Download all the official MeSH 2025 XML files [here](https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/) and produce the RDF dataset **mesh.nt.gz** with https://github.com/HHS/meshrdf script - no year in the namespace (!)  
+Download all the official MeSH XML files [here](https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/) and produce the RDF dataset **mesh.nt.gz** with https://github.com/HHS/meshrdf script - no year in the namespace (!)  
 
 OR
 
@@ -64,7 +64,7 @@ Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/mesh2025.nt.gz a
 
       py update-ns.py mesh2025.nt.gz http://id.nlm.nih.gov/mesh/2025/ http://id.nlm.nih.gov/mesh/ mesh.nt.gz
 
-### Step 2: Create the inactive items dataset - mesh2024_inactive.nt
+## Step 2: Create the inactive items dataset - mesh2024_inactive.nt
 
 > Fortunately there were no deleted main headings according to the UMLS MeSH 2025 reports - so we can use the last year complete dataset.
 
@@ -74,16 +74,16 @@ Download the complete MeSH 2024 dataset mesh.nt.gz - save it as **mesh2024_full.
 
       riot --output=N-TRIPLES mesh2024_inactive.ttl > mesh2024_inactive.nt
 
-### Step 3: Copy the two created files to your <**IMPORT**> directory
+## Step 3: Copy the two created files to your <**IMPORT**> directory
 
 - **mesh.nt.gz**
 - **mesh2024_inactive.nt**
           
-## Get the translation RDF dataset ##
+# Get the translation RDF dataset
 
 > If you have not translated MeSH before - you can proceed to [Import](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets).
 
-### Convert the official UMLS TSV file ###
+## Convert the official UMLS TSV file
 
 Use the **trans_only_YYYY_extended.txt** and convert it with the **mesh-trx2nt** tool.
 
@@ -124,7 +124,7 @@ The **meshxPrefix** parameter **MUST be the same** as the **TARGET_NS** value in
     
      mesh-trx2nt trans_only_2023_extended.txt fr http://id.mesh.fr/ 
 
-### OBSOLETE! Convert the official MTMS XML file ###
+## !OBSOLETE ! Convert the official MTMS XML file
 
 Download your ***.xml** translation file at
     
@@ -145,7 +145,7 @@ Extract translation data from MeSH XML as N-triples dataset using **mesh-xml2trx
         mesh-xml2trx czedesc2018.xml.gz http://mesh.medvik.cz/link/
 
 
-## Import the RDF datasets ##
+# Import the RDF datasets
 
 0. **ALWAYS validate ALL the input files**
 
@@ -187,7 +187,7 @@ Extract translation data from MeSH XML as N-triples dataset using **mesh-xml2trx
     
 4. [Start Fuseki server](https://github.com/filak/MTW-MeSH/wiki/Running-Fuseki-server) instance
 
-## Loading data from a backup ##
+# Loading data from a backup
 
 1. **Stop MTW services**
 
