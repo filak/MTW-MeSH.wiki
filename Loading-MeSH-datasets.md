@@ -64,20 +64,17 @@ Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/mesh2025.nt.gz a
 
       py update-ns.py mesh2025.nt.gz http://id.nlm.nih.gov/mesh/2025/ http://id.nlm.nih.gov/mesh/ mesh.nt.gz
 
-## Step 2: Create the inactive items dataset - mesh_inactive.nt
+## Step 2: Create the inactive items dataset - mesh_inactive.ttl
 
-> Fortunately there were no deleted main headings according to the UMLS MeSH 2025 reports - so we can use the last year complete dataset.
+Run the script tools/mesh-inactive-get.py to download the inactive triples:
 
-Download the complete MeSH 2024 dataset mesh.nt.gz - save it as **mesh2024_full.nt.gz** and extract the inactive items using Jena tool arq with [this query](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-inactive.sparql):
+     py tools/mesh-inactive-get.py
 
-      arq --data=mesh2024_full.nt.gz --query=mesh-inactive.sparql --format=N-TRIPLES > mesh_inactive.nt
+## Step 3: Merge the files - mesh_complete.nt
 
-## Step 3: Merge the files into **mesh_complete.nt**
+Move the mesh_inactive.ttl and mesh.nt.gz files into a directory and run: 
 
-- **mesh.nt.gz**
-- **mesh_inactive.ttl**
-
-       riot --output=N-TRIPLES mesh_inactive.ttl mesh.nt.gz > mesh_complete.nt
+     riot --output=N-TRIPLES mesh_inactive.ttl mesh.nt.gz > mesh_complete.nt
 
 ## Step 4: Copy and gzip the complete file as mesh_complete.nt.gz to your <**IMPORT**> directory
 
