@@ -56,6 +56,10 @@ So what can be done in this situation? Let's try create the complete MeSH RDF ve
 
 > You can follow the steps in this section or just skip it and [download the complete MeSH file](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/) - **mesh_complete.nt.gz**
 
+> Tip: Compare two datasets using Jena rdfdiff
+
+     rdfdiff merged.nt mesh_complete.nt N-TRIPLE N-TRIPLE
+
 ## Step 1: Get the MeSH RDF without the year name-spaced prefix - mesh.nt.gz
 
 Download all the official MeSH XML files [here](https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/) and produce the RDF dataset **mesh.nt.gz** with https://github.com/HHS/meshrdf script - make sure there is no year in the namespace (!)  
