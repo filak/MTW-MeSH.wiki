@@ -52,7 +52,7 @@ The only official MeSH 2025 RDF datasets available are https://nlmpubs.nlm.nih.g
 
 So what can be done in this situation? Let's try create the complete MeSH RDF version.
 
-> You can follow this guide or just skip it and [download the complete MeSH file](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/) - **mesh_complete.nt.gz**
+> You can follow the steps in this section or just skip it and [download the complete MeSH file](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/) - **mesh_complete.nt.gz**
 
 ## Step 1: Get the MeSH RDF without the year name-spaced prefix - mesh.nt.gz
 
@@ -77,11 +77,11 @@ Download the complete MeSH 2024 dataset mesh.nt.gz - save it as **mesh2024_full.
 - **mesh.nt.gz**
 - **mesh_inactive.ttl**
 
-riot --output=N-TRIPLES mesh_inactive.ttl mesh.nt.gz > mesh_complete.nt
+       riot --output=N-TRIPLES mesh_inactive.ttl mesh.nt.gz > mesh_complete.nt
 
 ## Step 4: Copy the complete MeSH file to your <**IMPORT**> directory
 
-and continue to Import the RDF datasets
+And continue to [Import the RDF datasets](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets) section.
           
 # Get the translation RDF dataset
 
