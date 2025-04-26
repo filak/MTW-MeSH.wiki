@@ -41,8 +41,6 @@ Download the official MeSH RDF dataset **mesh.nt.gz** from https://nlmpubs.nlm.n
 
 The mesh.nt.gz currently available at the root of https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/ is **still the MeSH 2024 version** - hash c9ef004de88b9201b84f90aad2966bfd067af799
 
-And despite several efforts (https://github.com/HHS/meshrdf/issues/212#issuecomment-2539919254) to get some information when (if at all) the full RDF dataset for MeSH 2025 version will be available (if at all) - NLM stays silent. Also the [release notes](https://hhs.github.io/meshrdf/release-notes) are outdated.
-
 The only official MeSH 2025 RDF datasets available are https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/ - BUT:
 
 - these are not the complete datasets - obsolete/inactive items are missing - no meshv:active triples are present
@@ -131,7 +129,7 @@ The **meshxPrefix** parameter **MUST be the same** as the **TARGET_NS** value in
     
      mesh-trx2nt trans_only_2023_extended.txt fr http://id.mesh.fr/ 
 
-## !OBSOLETE ! Convert the official MTMS XML file
+## ! OBSOLETE ! Convert the official MTMS XML file
 
 Download your ***.xml** translation file at
     
