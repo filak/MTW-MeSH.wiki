@@ -34,7 +34,7 @@ Download the official MeSH RDF dataset **mesh.nt.gz** from https://nlmpubs.nlm.n
 
 > You might use **curl** tool for downloading
 
-    curl https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/mesh.nt.gz --ssl-no-revoke -O
+    curl --ssl-no-revoke -O https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/mesh.nt.gz 
 
 ## ! IMPORTANT NOTICE !
 **As of this writing - Spring 2025 - the above is no longer true.**
