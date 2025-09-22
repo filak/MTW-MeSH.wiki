@@ -201,17 +201,23 @@ Extract translation data from MeSH XML as N-triples dataset using **mesh-xml2trx
 3. Go to your <**FUSEKI_DATA_DIR**> 
 and make sure the <**mesh**> directories under datatabases and indexes dirs are empty !
 
-    Run the import: 
+Run the import: 
 
-        tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh %FUSEKI_BASE%/backups/mesh_YYYY-MM-DD_....nq.gz
+```
+tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh %FUSEKI_BASE%/backups/mesh_YYYY-MM-DD_....nq.gz
+```
 
-    Create the search index - Jena v4 - run:
+Create the search index - Jena v4 - run:
 
-        java -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/mesh.ttl
+```
+java -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/mesh.ttl
+```
 
-    Create the search index - Jena v5+ - run: 
-    
-        java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/mesh.ttl
+Create the search index - Jena v5+ - run: 
+
+```    
+java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/mesh.ttl
+```
 
 4. Start your Fuseki instance
 
