@@ -48,33 +48,44 @@ The only official MeSH 2025 RDF datasets available are https://nlmpubs.nlm.nih.g
 
       http://id.nlm.nih.gov/mesh/**2025**/  
 
-**The information about MeSH items status is vital both for the translation process/distribution and for publishing the translation data as RDF. There are also existing data workflows for updating obsolete MeSH items etc which rely on active/inactive status being available.**
+**The information about MeSH items status is vital both:**
+
+- for the translation process/distribution and 
+- for publishing the translation data as RDF 
+
+**There are also existing data workflows for updating obsolete MeSH items etc which rely on active/inactive status being available.**
 
 So what can be done in this situation? Let's try create the complete MeSH RDF version.
 
 > You can follow the steps in this section or just skip it and [download the complete MeSH file](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/) - **mesh_complete.nt.gz**
 
-> Tip: Compare two datasets using Jena rdfdiff
+> Tip for the curious: You can compare the two datasets using Jena rdfdiff
 
      rdfdiff merged.nt mesh_complete.nt N-TRIPLE N-TRIPLE
 
 ## Step 1: Get the MeSH RDF without the year name-spaced prefix - mesh.nt.gz
 
-Download all the official MeSH XML files [here](https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/) and produce the RDF dataset **mesh.nt.gz** with https://github.com/HHS/meshrdf script - make sure there is no year in the namespace (!)  
+There are two options:
+
+A. Download all the official MeSH XML files [here](https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/) and produce the RDF dataset **mesh.nt.gz** using the https://github.com/HHS/meshrdf script
+
+- make sure there is no year in the namespace (!)  
 
 OR
 
-Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/mesh2025.nt.gz and update the namespace using MTW script [tools/update-ns.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/update-ns.py)
+B. Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/mesh2025.nt.gz and 
+
+- update the namespace using MTW script [tools/update-ns.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/update-ns.py)
 
       py update-ns.py mesh2025.nt.gz http://id.nlm.nih.gov/mesh/2025/ http://id.nlm.nih.gov/mesh/ mesh.nt.gz
 
-## Step 2: Create the inactive items dataset - mesh_inactive.ttl
+## Step 2: Create the inactive items RDF dataset - **mesh_inactive.ttl**
 
 Run the script [tools/mesh-inactive-get.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-inactive-get.py) to download the inactive triples:
 
      py tools/mesh-inactive-get.py
 
-## Step 3: Merge and gzip the files - mesh_complete.nt.gz
+## Step 3: Merge and gzip the files to **mesh_complete.nt.gz**
 
 Move the mesh_inactive.ttl and mesh.nt.gz files into a directory and run: 
 
@@ -84,9 +95,9 @@ Copy and gzip the complete file as **mesh_complete.nt.gz** to your <**IMPORT**> 
 
 Continue to [Import the RDF datasets](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets) section.
           
-# Get the translation RDF dataset
+# Get the translation RDF dataset for your language
 
-> If you have not translated MeSH before - you can proceed to [Import](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets).
+> If you have not translated MeSH before you can proceed to [Import](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets).
 
 ## Convert the official UMLS TSV file
 
@@ -125,30 +136,9 @@ The **langcode** parameter **MUST be the same** as the **TARGET_LANG** value in 
 
 The **meshxPrefix** parameter **MUST be the same** as the **TARGET_NS** value in your **mtw.ini config file** ! 
 
-**Run the conversion** - open CMD and run ie.:
+**Run the conversion** - open CMD and run (just an example):
     
      mesh-trx2nt trans_only_2023_extended.txt fr http://id.mesh.fr/ 
-
-## ! OBSOLETE ! Convert the official MTMS XML file
-
-Download your ***.xml** translation file at
-    
-https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/.mtms/
-
-Extract translation data from MeSH XML as N-triples dataset using **mesh-xml2trx** tool
-  
-- Run the extraction script:
-    
-        mesh-xml2trx *.xml <TARGET_NS>
-
-    **IMPORTANT:  TARGET_NS** - target namespace parameter - the custom URI prefix for you translation - it **MUST be the same** as TARGET_NS used in your **mtw.ini config file** ! 
-
-    https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mtw.ini
-
-    ie.
-    
-        mesh-xml2trx czedesc2018.xml.gz http://mesh.medvik.cz/link/
-
 
 # Import the RDF datasets
 
