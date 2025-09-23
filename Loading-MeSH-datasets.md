@@ -32,19 +32,20 @@ Adjust the paths in **mesh.ttl** to your <**FUSEKI_DATA_DIR**>
 
 Download the official MeSH RDF dataset **mesh.nt.gz** from https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/
 
-> You might use **curl** tool for downloading
+> Tip: You can use **curl** tool for the downloading
 
     curl --ssl-no-revoke -O https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/mesh.nt.gz 
 
 ## ! IMPORTANT NOTICE !
+
 **As of this writing - Spring 2025 - the above is no longer true.**
 
 The mesh.nt.gz currently available at the root of https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/ is **still the MeSH 2024 version** - hash c9ef004de88b9201b84f90aad2966bfd067af799
 
 The only official MeSH 2025 RDF datasets available are https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/ - BUT:
 
-- these are not the complete datasets - obsolete/inactive items are missing - no meshv:active triples are present
-- this is the "name-spaced" version - prefix:
+- these are not the complete datasets - **obsolete/inactive items are missing** - no meshv:active triples are present
+- this is **the "name-spaced" version** with the prefix:
 
       http://id.nlm.nih.gov/mesh/**2025**/  
 
@@ -55,7 +56,7 @@ The only official MeSH 2025 RDF datasets available are https://nlmpubs.nlm.nih.g
 
 **There are also existing data workflows for updating obsolete MeSH items etc which rely on active/inactive status being available.**
 
-So what can be done in this situation? Let's try create the complete MeSH RDF version.
+So what can be done in this situation? Create the complete MeSH RDF version.
 
 > You can follow the steps in this section or just skip it and [download the complete MeSH file](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/) - **mesh_complete.nt.gz**
 
