@@ -58,7 +58,7 @@ The only official MeSH 2025 RDF datasets available are https://nlmpubs.nlm.nih.g
 
 So what can be done in this situation? Create the complete MeSH RDF version.
 
-> You can follow the steps in this section or just skip it and [download the complete MeSH file](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/) - **mesh_complete.nt.gz**
+> You can follow the steps in this section or skip it and just [download the complete MeSH file](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/).
 
 ## Step 1: Get the MeSH RDF without the year name-spaced prefix
 
