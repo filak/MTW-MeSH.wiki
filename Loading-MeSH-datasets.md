@@ -78,7 +78,7 @@ B. Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/mesh2025.nt.g
 
 ## Step 2: Create the inactive items RDF datasets
 
-Run this script [tools/mesh-get-inactive.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-get-inactive.py) to download the inactive triples:
+Run this script [tools/mesh-get-inactive.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-get-inactive.py) to query and download the inactive triples from https://id.nlm.nih.gov/mesh/sparql endpoint:
 
 - output: **mesh_inactive.ttl**
 
