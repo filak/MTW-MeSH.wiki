@@ -78,11 +78,11 @@ B. Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/mesh2025.nt.g
 
 ## Step 2: Create the inactive items RDF datasets
 
-Run this script [tools/mesh-inactive-get.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-inactive-get.py) to download the inactive triples:
+Run this script [tools/mesh-get-inactive.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-get-inactive.py) to download the inactive triples:
 
 - output: **mesh_inactive.ttl**
 
-       py tools/mesh-inactive-get.py
+       py tools/mesh-get-inactive.py
 
 Run this script [tools/mesh-extract-deleted.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-extract-deleted.py) to extract the inactive triples from your MTW backup and **deleted_mh.txt** report provided from Bethesda:
 
