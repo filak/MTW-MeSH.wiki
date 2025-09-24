@@ -60,10 +60,6 @@ So what can be done in this situation? Create the complete MeSH RDF version.
 
 > You can follow the steps in this section or just skip it and [download the complete MeSH file](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/) - **mesh_complete.nt.gz**
 
-> Tip for the curious: You can compare the two datasets using Jena rdfdiff
-
-     rdfdiff merged.nt mesh_complete.nt N-TRIPLE N-TRIPLE
-
 ## Step 1: Get the MeSH RDF without the year name-spaced prefix
 
 There are two options:
