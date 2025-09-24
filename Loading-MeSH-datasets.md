@@ -90,7 +90,7 @@ Run this script [tools/mesh-extract-deleted.py](https://github.com/filak/MTW-MeS
 
        py tools/mesh-extract-deleted.py your-mtw-backup.nt.cz deleted_mh.txt
 
-## Step 3: Merge and gzip the RDF datasets to **mesh_complete.trig.gz**
+## Step 3: Merge and gzip the RDF datasets
 
 Move the mesh_inactive.ttl and mesh.nt.gz files into a directory and run: 
 
