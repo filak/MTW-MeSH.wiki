@@ -76,19 +76,27 @@ B. Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2025/mesh2025.nt.g
 
       py update-ns.py mesh2025.nt.gz http://id.nlm.nih.gov/mesh/2025/ http://id.nlm.nih.gov/mesh/ mesh.nt.gz
 
-## Step 2: Create the inactive items RDF dataset - **mesh_inactive.ttl**
+## Step 2: Create the inactive items RDF datasets
 
-Run the script [tools/mesh-inactive-get.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-inactive-get.py) to download the inactive triples:
+Run this script [tools/mesh-inactive-get.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-inactive-get.py) to download the inactive triples:
 
-     py tools/mesh-inactive-get.py
+- output: **mesh_inactive.ttl**
 
-## Step 3: Merge and gzip the files to **mesh_complete.trig.gz**
+       py tools/mesh-inactive-get.py
+
+Run this script [tools/mesh-extract-deleted.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-extract-deleted.py) to extract the inactive triples from your MTW backup and **deleted_mh.txt** report provided from Bethesda:
+
+- output: **mesh_inactive_new.nt**
+
+       py tools/mesh-extract-deleted.py your-mtw-backup.nt.cz deleted_mh.txt
+
+## Step 3: Merge and gzip the RDF datasets to **mesh_complete.trig.gz**
 
 Move the mesh_inactive.ttl and mesh.nt.gz files into a directory and run: 
 
-     riot --output=TRIG mesh_inactive.ttl mesh.nt.gz > mesh_complete.trig
+     riot --output=TRIG mesh.nt.gz mesh_inactive.ttl mesh_inactive_new.nt > mesh_complete.trig | gzip > mesh_complete.trig.gz
 
-Copy and gzip the complete file as **mesh_complete.trig.gz** to your <**IMPORT**> directory
+Copy the file **mesh_complete.trig.gz** to your <**IMPORT**> directory
 
 Continue to [Import the RDF datasets](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets) section.
           
