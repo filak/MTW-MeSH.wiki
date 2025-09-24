@@ -64,11 +64,11 @@ So what can be done in this situation? Create the complete MeSH RDF version.
 
      rdfdiff merged.nt mesh_complete.nt N-TRIPLE N-TRIPLE
 
-## Step 1: Get the MeSH RDF without the year name-spaced prefix - mesh.nt.gz
+## Step 1: Get the MeSH RDF without the year name-spaced prefix
 
 There are two options:
 
-A. Download all the official MeSH XML files [here](https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/) and produce the RDF dataset **mesh.nt.gz** using the https://github.com/HHS/meshrdf script
+A. Download all the official MeSH XML files [here](https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/) and produce the RDF dataset using the https://github.com/HHS/meshrdf script
 
 - make sure there is no year in the namespace (!)  
 
@@ -161,11 +161,11 @@ The **meshxPrefix** parameter **MUST be the same** as the **TARGET_NS** value in
     
     Run the import:
         
-        tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh mesh.nt.gz mesh-trx_ ...
+        tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh mesh.trig.gz mesh-trx_ ...
     
     or if you do not have a translation then just:
     
-        tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh mesh.nt.gz
+        tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh mesh.trig.gz
 
 3. Create Fuseki search index
    
