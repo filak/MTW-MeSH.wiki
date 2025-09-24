@@ -86,13 +86,13 @@ Run the script [tools/mesh-inactive-get.py](https://github.com/filak/MTW-MeSH/bl
 
      py tools/mesh-inactive-get.py
 
-## Step 3: Merge and gzip the files to **mesh_complete.nt.gz**
+## Step 3: Merge and gzip the files to **mesh_complete.trig.gz**
 
 Move the mesh_inactive.ttl and mesh.nt.gz files into a directory and run: 
 
-     riot --output=N-TRIPLES mesh_inactive.ttl mesh.nt.gz > mesh_complete.nt
+     riot --output=TRIG mesh_inactive.ttl mesh.nt.gz > mesh_complete.trig
 
-Copy and gzip the complete file as **mesh_complete.nt.gz** to your <**IMPORT**> directory
+Copy and gzip the complete file as **mesh_complete.trig.gz** to your <**IMPORT**> directory
 
 Continue to [Import the RDF datasets](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets) section.
           
