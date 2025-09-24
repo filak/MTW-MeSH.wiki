@@ -88,7 +88,7 @@ Run this script [tools/mesh-extract-deleted.py](https://github.com/filak/MTW-MeS
 
 - output: **mesh_inactive_new.nt**
 
-       py tools/mesh-extract-deleted.py your-mtw-backup.nt.cz deleted_mh.txt
+       py tools/mesh-extract-deleted.py your-mtw-backup.nq.gz deleted_mh.txt
 
 ## Step 3: Merge and gzip the RDF datasets
 
