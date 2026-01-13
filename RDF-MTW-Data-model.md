@@ -6,6 +6,7 @@ PREFIX **text:** \<http\://jena.apache.org/text#>
 PREFIX **meshx:** \<configurable for each target language>
 - identifiers used for Terms & custom Concepts URIs
 - values can be either MESH DUI/CUI/TermID or UUID v4 (random)
+- MeSH-CZ uses: \<http\://mesh.medvik.cz/link/>
 
 PREFIX **mesht:** \<http\://www.medvik.cz/schema/mesh/vocab/#>
 
