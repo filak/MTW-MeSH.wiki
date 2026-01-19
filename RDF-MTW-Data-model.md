@@ -146,7 +146,7 @@ meshx:5e1bb9ea-68ca-4848-b1af-bd5d4ca3eabf
 
 # term props
 meshx:55792212-383e-47da-b0dd-5655543ae476
-    mesht:prefLabel   "Czechia"@cs 
+    mesht:prefLabel   "Czechia"@en 
 
 meshx:55792212-383e-47da-b0dd-5655543ae476
     mesht:dateCreated "2019-11-22"^^http://www.w3.org/2001/XMLSchema#date 
