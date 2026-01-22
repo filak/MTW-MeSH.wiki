@@ -30,11 +30,54 @@ Adjust the paths in **mesh.ttl** to your <**FUSEKI_DATA_DIR**>
 
 # Get the official MeSH RDF dataset
 
-Download the official MeSH RDF dataset **mesh.nt.gz** from https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/
+URL for downloading of the official MeSH RDF datasets: https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/
 
-> Tip: You can use **curl** tool for the downloading
+## ! IMPORTANT NOTICE !
 
-    curl --ssl-no-revoke -O https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/mesh.nt.gz 
+**As of this writing - January 2026 - the mesh.nt.gz seems outdated ** 
+
+> You can follow the steps in this section or skip it and just [download the complete MeSH file](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/).
+
+## Step 1: Get the MeSH RDF without the year name-spaced prefix
+
+There are two options:
+
+A. Download all the official MeSH XML files [here](https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/) and produce the RDF dataset using the https://github.com/HHS/meshrdf script
+
+- make sure there is no year in the namespace (!)
+
+OR
+
+B. Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2026/mesh2026.nt.gz and
+
+- update the namespace using MTW script [tools/update-ns.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/update-ns.py)
+
+      py update-ns.py mesh2026.nt.gz http://id.nlm.nih.gov/mesh/2026/ http://id.nlm.nih.gov/mesh/ mesh.nt.gz
+
+## Step 2: Create the inactive items RDF datasets
+
+Run this script [tools/mesh-get-inactive.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-get-inactive.py) to query and download the inactive triples from https://id.nlm.nih.gov/mesh/sparql endpoint:
+
+- output: **mesh_inactive.ttl**
+
+       py tools/mesh-get-inactive.py
+
+Run this script [tools/mesh-extract-deleted.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-extract-deleted.py) to extract the inactive triples from your MTW backup and **deleted_mh.txt** report provided from Bethesda:
+
+- output: **mesh_inactive_new.nt**
+
+       py tools/mesh-extract-deleted.py your-mtw-backup.nq.gz deleted_mh.txt
+
+## Step 3: Merge and gzip the RDF datasets
+
+Move the mesh_inactive.ttl and mesh.nt.gz files into a directory and run:
+
+     riot --output=TTL mesh.nt.gz mesh_inactive.ttl mesh_inactive_new.nt > mesh_complete.ttl | gzip > mesh_complete.ttl.gz
+
+Copy the file **mesh_complete.ttl.gz** to your <**IMPORT**> directory
+
+Continue to [Import the RDF datasets](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets) section.
+
           
 # Get the translation RDF dataset for your language
 
