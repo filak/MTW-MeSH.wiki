@@ -34,7 +34,7 @@ URL for downloading of the official MeSH RDF datasets: https://nlmpubs.nlm.nih.g
 
 ## ! IMPORTANT NOTICE !
 
-**As of this writing - January 2026 - the mesh.nt.gz seems outdated ** 
+**As of this writing - January 2026 - the master dataset mesh.nt.gz seems outdated** 
 
 > You can follow the steps in this section or skip it and just [download the complete MeSH file](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/).
 
