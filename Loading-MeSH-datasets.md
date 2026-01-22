@@ -101,11 +101,11 @@ The **meshxPrefix** parameter **MUST be the same** as the **TARGET_NS** value in
     
     Run the import:
         
-        tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh mesh_complete.trig.gz mtw-trx_ ...
+        tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh mesh.nt.gz mtw-trx_ ...
     
     or if you do not have a translation then just:
     
-        tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh mesh_complete.trig.gz
+        tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh mesh.nt.gz
 
 3. Create Fuseki search index
    
