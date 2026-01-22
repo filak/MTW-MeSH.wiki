@@ -44,7 +44,7 @@ Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2026/mesh2026.nt.gz a
 
 - update the namespace using MTW script [tools/update-ns.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/update-ns.py)
 
-      py update-ns.py mesh2026.nt.gz http://id.nlm.nih.gov/mesh/2026/ http://id.nlm.nih.gov/mesh/ mesh.nt.gz
+      py tools/update-ns.py mesh2026.nt.gz http://id.nlm.nih.gov/mesh/2026/ http://id.nlm.nih.gov/mesh/ mesh.nt.gz
 
 ## Step 2: Create the inactive items RDF datasets
 
