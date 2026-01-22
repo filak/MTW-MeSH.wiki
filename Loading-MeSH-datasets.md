@@ -36,19 +36,11 @@ URL for downloading of the official MeSH RDF datasets: https://nlmpubs.nlm.nih.g
 
 **As of this writing - January 2026 - the master dataset mesh.nt.gz seems outdated** 
 
-> You can follow the steps in this section or skip it and just [download the complete MeSH file](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/).
+> You can follow the steps in this section or just skip it and [download the complete MeSH datasets](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/).
 
-## Step 1: Get the MeSH RDF without the year name-spaced prefix
+## Step 1: Get the latest MeSH RDF 
 
-There are two options:
-
-A. Download all the official MeSH XML files [here](https://nlmpubs.nlm.nih.gov/projects/mesh/MESH_FILES/xmlmesh/) and produce the RDF dataset using the https://github.com/HHS/meshrdf script
-
-- make sure there is no year in the namespace (!)
-
-OR
-
-B. Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2026/mesh2026.nt.gz and
+Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2026/mesh2026.nt.gz and
 
 - update the namespace using MTW script [tools/update-ns.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/update-ns.py)
 
