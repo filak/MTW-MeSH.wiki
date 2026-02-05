@@ -2,10 +2,6 @@
 
 ## Apache Jena/Fuseki installation
 
-### Jena 4 
-
-Requires Java 8, or a later version of Java 
-
 ### Jena 5 
 
 Requires Java 17, or a later version of Java 
@@ -18,8 +14,8 @@ Requires Java 17, or a later version of Java
 
 1. Download Jena and Fuseki binary files https://jena.apache.org/download/index.cgi
 
-    - Apache Jena Fuseki - ie. apache-jena-fuseki-4.10.0.zip
-    - Apache Jena Commands - ie. apache-jena-4.10.0.zip
+    - Apache Jena Fuseki - ie. apache-jena-fuseki-5.6.0.zip
+    - Apache Jena Commands - ie. apache-jena-5.6.0.zip
 
 2. Unpack the distribution files to <**JENA_HOME_DIR**>, <**FUSEKI_HOME_DIR**>
 
