@@ -2,9 +2,6 @@
 
 Jena assembler config file <**MTW_HOME_DIR**>/instance/conf/mesh.ttl **MUST BE** set up properly ! 
 
-**Jena 4**
-https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh_Jena4.ttl
-
 **Jena 5**
 https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh_Jena5.ttl
 
@@ -147,12 +144,8 @@ The **meshxPrefix** parameter **MUST be the same** as the **TARGET_NS** value in
     Go to your <**FUSEKI_DATA_DIR**>
 
         cd %FUSEKI_BASE%
-   
-    Run the indexation - Jena v4:
-    
-        java -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/mesh.ttl
 
-    Run the indexation - Jena v5+: 
+    Run the indexation - Jena v5: 
     
         java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/mesh.ttl
     
@@ -173,13 +166,7 @@ Run the import:
 tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh %FUSEKI_BASE%/backups/mesh_YYYY-MM-DD_....nq.gz
 ```
 
-Create the search index - Jena v4 - run:
-
-```
-java -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/mesh.ttl
-```
-
-Create the search index - Jena v5+ - run: 
+Create the search index - Jena v5 - run: 
 
 ```    
 java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/mesh.ttl
