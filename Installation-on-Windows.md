@@ -38,9 +38,9 @@ setx /M FUSEKI_BASE d:\data\jena4
 ```
 
 ```
-setx /M JENAROOT c:\Programs\apache-jena-5.3.0
-setx /M JENA_HOME c:\Programs\apache-jena-5.3.0
-setx /M FUSEKI_HOME c:\Programs\apache-jena-fuseki-5.3.0
+setx /M JENAROOT c:\Programs\apache-jena-5.6.0
+setx /M JENA_HOME c:\Programs\apache-jena-5.6.0
+setx /M FUSEKI_HOME c:\Programs\apache-jena-fuseki-5.6.0
 setx /M FUSEKI_BASE d:\data\jena5
 ```
 
