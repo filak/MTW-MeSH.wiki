@@ -85,15 +85,11 @@ The skosmos dataset should be visible in the Fuseki Admin GUI - http://localhost
 
 ## Running Skosmos
 
-> Requires Docker or Docker Desktop installed
+> Requires Docker or Docker Desktop installed and running.
 
 Clone this repo https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/tree/main
 
 Update the [skosmos-mesh.ttl](https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/blob/main/skosmos/config/skosmos-mesh.ttl) config file:
-
-Update at minimum:
-
-     skosmos:sparqlEndpoint <http://localhost:3030/#/>  
 
 Build the image:
 
