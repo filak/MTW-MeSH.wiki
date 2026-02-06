@@ -103,7 +103,7 @@ Run the container:
 
      docker-compose -f docker-skosmos.yaml up
 
-Enjoy Skosmos at:  http:/localhost:8080
+Enjoy Skosmos at:  http://localhost:8080
 
 
 
