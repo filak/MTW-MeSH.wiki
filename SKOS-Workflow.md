@@ -67,7 +67,7 @@ Combine the results + mesh-skos-patch.ttl into one TURTLE **mesh-skos.ttl** file
 
 ## Loading the dataset
 
-Copy the **mesh-skos.ttl** file into your <IMPORT> (**_imports**) directory.
+Gzip the **mesh-skos.ttl** file and copy it into your <IMPORT> (**_imports**) directory.
 
 Download the **skosmos.ttl* Jena config file:
 
@@ -80,7 +80,7 @@ Go to your <IMPORT> directory and run the import into the **skosmos** database:
 
 You MUST use the **--graph** parameter - set it according to your mesh<lang>: prefix
 
-     tdb2_tdbloader --loc %FUSEKI_BASE%/databases/skosmos --graph=http://mesh.inserm.fr/ mesh-skos.ttl
+     tdb2_tdbloader --loc %FUSEKI_BASE%/databases/skosmos --graph=http://mesh.inserm.fr/ mesh-skos.ttl.gz
 
 Go to your \<FUSEKI_DATA_DIR\> (FUSEKI_BASE) directory.
 
