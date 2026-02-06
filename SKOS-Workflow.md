@@ -88,9 +88,9 @@ Run the indexation - Jena v5:
 
     java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/skosmos.ttl
 
-Now you can start the Fuseki instance.
+**Start the Fuseki instance.**
 
-The skosmos dataset should be visible in the Fuseki Admin GUI - http://localhost:3030/#/
+The **skosmos** dataset should be visible in the Fuseki Admin GUI - http://localhost:3030/#/
 
 ## Running Skosmos
 
