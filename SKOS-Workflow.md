@@ -4,6 +4,8 @@
 
 This workflow is intended to be run annualy when your MeSH translation is ready to be published.
 
+Update the MeSH version year if necessary.
+
 ## Prerequisites
 
 Download all files from https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/meshcz/2026/SKOS/ and its sub directory **/sparql**
@@ -24,15 +26,13 @@ Replace all ocurrences of meshcz: in all these downloaded files:
 - [mesh-base-to-skos.rq](https://github.com/NLK-NML/MeSH-CZ-RDF/blob/main/meshcz/2026/SKOS/sparql/mesh-base-to-skos.rq)
 - [mesh-qual-to-skos.rq](https://github.com/NLK-NML/MeSH-CZ-RDF/blob/main/meshcz/2026/SKOS/sparql/mesh-qual-to-skos.rq)
 
-Adjust the **meshcz-skos-patch.ttl** file - replace all 
+Adjust the **meshcz-skos-patch.ttl** file - replace in all the top level categories
 
      skos:prefLabel "..."@cs ; 
 
 with your terms in your language - ie:
 
      skos:prefLabel "Organismes"@fr ; 
-
-Update the MeSH version year if necessary.
 
 ## Running the construct queries
 
