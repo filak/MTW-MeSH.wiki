@@ -65,9 +65,9 @@ Combine the results + mesh-skos-patch.ttl into one TURTLE **mesh-skos.ttl** file
 
      riot --out=TTL mesh-skos-patch.ttl mesh-skos-base.ttl mesh-skos-qual.ttl mesh-skos-rest.ttl mesh-skos-scr.ttl > mesh-skos.ttl
 
-## Loading the dataset
-
 Gzip the **mesh-skos.ttl** file and copy it into your <IMPORT> (**_imports**) directory.
+
+## Loading the dataset
 
 Download the **skosmos.ttl* Jena config file:
 
