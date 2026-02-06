@@ -28,7 +28,7 @@ Replace all ocurrences of **meshcz:** in all these downloaded files:
 - [mesh-base-to-skos.rq](https://github.com/NLK-NML/MeSH-CZ-RDF/blob/main/meshcz/2026/SKOS/sparql/mesh-base-to-skos.rq)
 - [mesh-qual-to-skos.rq](https://github.com/NLK-NML/MeSH-CZ-RDF/blob/main/meshcz/2026/SKOS/sparql/mesh-qual-to-skos.rq)
 
-Adjust the **meshcz-skos-patch.ttl** file - replace in all the top level categories
+Update the **meshcz-skos-patch.ttl** file - replace in all the top level categories
 
      skos:prefLabel "..."@cs ; 
 
@@ -36,7 +36,85 @@ with terms in your language - ie:
 
      skos:prefLabel "Organismes"@fr ; 
 
-## Running the construct queries
+## Running the queries
 
-> TBD...
+Copy all 5 files into your \<FUSEKI_DATA_DIR\> (FUSEKI_BASE) directory.
+
+Stop your Fuseki instance.
+
+Run these 4 queries from commandline/terminal:
+
+     tdb2_tdbquery --loc=databases/mesh --query=mesh-base-to-skos.rq --time > mesh-skos-base.ttl
+
+     tdb2_tdbquery --loc=databases/mesh --query=mesh-qual-to-skos.rq --time > mesh-skos-qual.ttl
+
+     tdb2_tdbquery --loc=databases/mesh --query=mesh-rest-to-skos.rq --time > mesh-skos-rest.ttl
+
+     tdb2_tdbquery --loc=databases/mesh --query=mesh-scr-to-skos.rq --time > mesh-skos-scr.ttl
+
+Combine the results + meshcz-skos-patch.ttl into one TURTLE **mesh-skos.ttl** file: 
+
+     riot --out=TTL meshcz-skos-patch.ttl mesh-skos-base.ttl mesh-skos-qual.ttl mesh-skos-rest.ttl mesh-skos-scr.ttl > mesh-skos.ttl
+
+## Loading the dataset
+
+Copy the **mesh-skos.ttl** file into your <IMPORT> (**_imports**) directory.
+
+Download the **skosmos.ttl* Jena config file:
+
+https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/blob/main/fuseki/config/skosmos.ttl
+
+- update the tdb2:location and text:directory **to match your Fuseki data directory path** (same path as in your mesh.ttl)
+- copy the config file into the Fuseki **configuration** directory
+
+Go to your <IMPORT> directory and run the import into the **skosmos** database:
+
+You MUST use the **--graph** parameter - set it according to your mesh<lang>: prefix
+
+     tdb2_tdbloader --loc %FUSEKI_BASE%/databases/skosmos --graph=http://mesh.inserm.fr/ mesh-skos.ttl
+
+Go to your \<FUSEKI_DATA_DIR\> (FUSEKI_BASE) directory.
+
+Run the indexation - Jena v5:
+
+    java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/skosmos.ttl
+
+Now you can start the Fuseki instance.
+
+The skosmos dataset should be visible in the Fuseki Admin GUI - http://localhost:3030/#/
+
+## Running Skosmos
+
+> Requires Docker or Docker Desktop installed
+
+Clone this repo https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/tree/main
+
+Update the [skosmos-meshcz.ttl](https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/blob/main/skosmos/config/skosmos-meshcz.ttl) config file:
+
+Update at minimum:
+
+     skosmos:sparqlEndpoint <http://localhost:3030/#/>  
+
+     skosmos:language "fr", "en" ;
+
+     skosmos:sparqlGraph <http://mesh.inserm.fr/> .
+
+Build the image:
+
+     docker-compose -f docker-skosmos.yaml up --build
+
+Run the container:
+
+     docker-compose -f docker-skosmos.yaml up
+
+Enjoy Skosmos at:  http:/localhost:8080
+
+
+
+
+
+
+
+
+
 
