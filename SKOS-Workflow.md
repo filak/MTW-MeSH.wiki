@@ -38,7 +38,7 @@ with terms in your language - ie:
 
 Update this in mesh-base-skos.ttl to your external MeSH link or remove this completely:
 
-    BIND(IRI(CONCAT("https://www.medvik.cz/link/", ?id)) AS ?exactMatch)
+     BIND(IRI(CONCAT("https://www.medvik.cz/link/", ?id)) AS ?exactMatch)
 
 ## Creating the dataset
 
