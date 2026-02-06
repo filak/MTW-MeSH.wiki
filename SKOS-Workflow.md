@@ -89,15 +89,11 @@ The skosmos dataset should be visible in the Fuseki Admin GUI - http://localhost
 
 Clone this repo https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/tree/main
 
-Update the [skosmos-meshcz.ttl](https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/blob/main/skosmos/config/skosmos-meshcz.ttl) config file:
+Update the [skosmos-mesh.ttl](https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/blob/main/skosmos/config/skosmos-mesh.ttl) config file:
 
 Update at minimum:
 
      skosmos:sparqlEndpoint <http://localhost:3030/#/>  
-
-     skosmos:language "fr", "en" ;
-
-     skosmos:sparqlGraph <http://mesh.inserm.fr/> .
 
 Build the image:
 
