@@ -12,7 +12,7 @@ Download all the files from:
 
 https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/meshcz/2026/SKOS/ and its sub directory **/sparql**
 
-## Necessary adjustments
+**Necessary adjustments**
 
 You MUST to use your own prefix - replace
 
@@ -36,7 +36,7 @@ with terms in your language - ie:
 
      skos:prefLabel "Organismes"@fr ; 
 
-## Running the queries
+## Creating the dataset
 
 Copy all 5 files into your \<FUSEKI_DATA_DIR\> (FUSEKI_BASE) directory.
 
