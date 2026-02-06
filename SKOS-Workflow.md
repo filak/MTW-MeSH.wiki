@@ -36,6 +36,10 @@ with terms in your language - ie:
 
      skos:prefLabel "Organismes"@fr ; 
 
+Update this in mesh-base-skos.ttl to your external MeSH link or remove this completely:
+
+    BIND(IRI(CONCAT("https://www.medvik.cz/link/", ?id)) AS ?exactMatch)
+
 ## Creating the dataset
 
 Copy all 5 files into your \<FUSEKI_DATA_DIR\> (FUSEKI_BASE) directory.
