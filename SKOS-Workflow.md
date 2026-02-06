@@ -24,9 +24,7 @@ Replace all ocurrences of meshcz: in all these downloaded files:
 - [mesh-base-to-skos.rq](https://github.com/NLK-NML/MeSH-CZ-RDF/blob/main/meshcz/2026/SKOS/sparql/mesh-base-to-skos.rq)
 - [mesh-qual-to-skos.rq](https://github.com/NLK-NML/MeSH-CZ-RDF/blob/main/meshcz/2026/SKOS/sparql/mesh-qual-to-skos.rq)
 
-### Adjust the **meshcz-skos-patch.ttl** file 
-
-Replace all 
+Adjust the **meshcz-skos-patch.ttl** file - replace all 
 
      skos:prefLabel "..."@cs ; 
 
