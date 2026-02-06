@@ -24,11 +24,11 @@ with ie.
 
 Replace all ocurrences of **meshcz:** in all these downloaded files:
 
-- [meshcz-skos-patch.ttl](https://github.com/NLK-NML/MeSH-CZ-RDF/blob/main/meshcz/2026/SKOS/meshcz-skos-patch.ttl)
+- [mesh-skos-patch.ttl](https://github.com/NLK-NML/MeSH-CZ-RDF/blob/main/meshcz/2026/SKOS/mesh-skos-patch.ttl)
 - [mesh-base-to-skos.rq](https://github.com/NLK-NML/MeSH-CZ-RDF/blob/main/meshcz/2026/SKOS/sparql/mesh-base-to-skos.rq)
 - [mesh-qual-to-skos.rq](https://github.com/NLK-NML/MeSH-CZ-RDF/blob/main/meshcz/2026/SKOS/sparql/mesh-qual-to-skos.rq)
 
-Update the **meshcz-skos-patch.ttl** file - replace in all the top level categories
+Update the **mesh-skos-patch.ttl** file - replace in all the top level categories
 
      skos:prefLabel "..."@cs ; 
 
@@ -57,9 +57,9 @@ tdb2_tdbquery --loc=databases/mesh --query=mesh-rest-to-skos.rq --time > mesh-sk
 tdb2_tdbquery --loc=databases/mesh --query=mesh-scr-to-skos.rq --time > mesh-skos-scr.ttl
 ```
 
-Combine the results + meshcz-skos-patch.ttl into one TURTLE **mesh-skos.ttl** file: 
+Combine the results + mesh-skos-patch.ttl into one TURTLE **mesh-skos.ttl** file: 
 
-     riot --out=TTL meshcz-skos-patch.ttl mesh-skos-base.ttl mesh-skos-qual.ttl mesh-skos-rest.ttl mesh-skos-scr.ttl > mesh-skos.ttl
+     riot --out=TTL mesh-skos-patch.ttl mesh-skos-base.ttl mesh-skos-qual.ttl mesh-skos-rest.ttl mesh-skos-scr.ttl > mesh-skos.ttl
 
 ## Loading the dataset
 
