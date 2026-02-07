@@ -62,8 +62,9 @@ tdb2_tdbquery --loc=databases/mesh --query=mesh-scr-to-skos.rq --time > mesh-sko
 ```
 
 Combine the results + mesh-skos-patch.ttl into one TURTLE **mesh-skos.ttl** file: 
-
-     riot --out=TTL mesh-skos-patch.ttl mesh-skos-base.ttl mesh-skos-qual.ttl mesh-skos-rest.ttl mesh-skos-scr.ttl > mesh-skos.ttl
+```
+riot --out=TTL mesh-skos-patch.ttl mesh-skos-base.ttl mesh-skos-qual.ttl mesh-skos-rest.ttl mesh-skos-scr.ttl > mesh-skos.ttl
+```
 
 Gzip the **mesh-skos.ttl** file and copy it into your <IMPORT> (**_imports**) directory.
 
@@ -79,14 +80,16 @@ https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/blob/main/fuseki/config/skosmos.tt
 Go to your <IMPORT> directory and run the import into the **skosmos** database:
 
 You MUST use the **--graph** parameter - set it according to your mesh<lang>: prefix
-
-     tdb2_tdbloader --loc %FUSEKI_BASE%/databases/skosmos --graph=http://mesh.inserm.fr/ mesh-skos.ttl.gz
+```
+tdb2_tdbloader --loc %FUSEKI_BASE%/databases/skosmos --graph=http://mesh.inserm.fr/ mesh-skos.ttl.gz
+```
 
 Go to your \<FUSEKI_DATA_DIR\> (FUSEKI_BASE) directory.
 
 Run the indexation - Jena v5:
-
-    java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/skosmos.ttl
+```
+java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/skosmos.ttl
+```
 
 **Start the Fuseki instance.**
 
