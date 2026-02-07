@@ -140,14 +140,10 @@ The **meshxPrefix** parameter **MUST be the same** as the **TARGET_NS** value in
         tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh mesh.nt.gz
 
 3. Create Fuseki search index
-   
-    Go to your <**FUSEKI_DATA_DIR**>
 
-        cd %FUSEKI_BASE%
-
-    Run the indexation - Jena v5: 
+    Run the indexation with Jena v5: 
     
-        java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/mesh.ttl
+        java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=%FUSEKI_BASE%/configuration/mesh.ttl
     
 4. [Start Fuseki server](https://github.com/filak/MTW-MeSH/wiki/Running-Fuseki-server) instance
 
