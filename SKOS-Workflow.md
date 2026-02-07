@@ -14,19 +14,13 @@ https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/meshcz/2026/SKOS/ and its sub d
 
 **Necessary adjustments**
 
-You MUST to use your own prefix - replace
+You MUST to use your own prefixes - replace
 
-     PREFIX meshcz: <http://mesh.medvik.cz/meshcz/>
-
+     PREFIX meshx: <http://mesh.medvik.cz/>
+     
 with ie.
 
-     PREFIX meshfr: <http://mesh.inserm.fr/link/>
-
-Replace all ocurrences of **meshcz:** in all these downloaded files:
-
-- [mesh-skos-patch.ttl](https://github.com/NLK-NML/MeSH-CZ-RDF/blob/main/meshcz/2026/SKOS/mesh-skos-patch.ttl)
-- [mesh-base-to-skos.rq](https://github.com/NLK-NML/MeSH-CZ-RDF/blob/main/meshcz/2026/SKOS/sparql/mesh-base-to-skos.rq)
-- [mesh-qual-to-skos.rq](https://github.com/NLK-NML/MeSH-CZ-RDF/blob/main/meshcz/2026/SKOS/sparql/mesh-qual-to-skos.rq)
+     PREFIX meshx: <http://mesh.inserm.fr/link/>
 
 Update the **mesh-skos-patch.ttl** file - replace in all the top level categories
 
@@ -36,9 +30,12 @@ with terms in your language - ie:
 
      skos:prefLabel "Organismes"@fr ; 
 
-Update this in mesh-base-skos.ttl to your external MeSH link or remove this completely:
+Update this in mesh-base-skos.ttl to your external MeSH display link:
 
-     BIND(IRI(CONCAT("https://www.medvik.cz/link/", ?id)) AS ?exactMatch)
+     PREFIX Medvik: <https://medvik.cz/link/>
+     ...
+     # Extra link
+     BIND(IRI(CONCAT(STR(Medvik:), ?id)) AS ?extraLinkUrl)
 
 ## Creating the dataset
 
