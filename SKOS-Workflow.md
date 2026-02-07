@@ -88,7 +88,7 @@ Go to your \<FUSEKI_DATA_DIR\> (FUSEKI_BASE) directory.
 
 Run the indexation - Jena v5:
 ```
-java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/skosmos.ttl
+java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=%FUSEKI_BASE%/configuration/skosmos.ttl
 ```
 
 **Start the Fuseki instance.**
