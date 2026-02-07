@@ -14,28 +14,9 @@ https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/meshcz/2026/SKOS/ and its sub d
 
 **Necessary adjustments**
 
-You MUST to use your own prefixes - replace
+Update the **mesh-skos-patch.ttl** file - add all @lang labels for your language.
 
-     PREFIX meshx: <http://mesh.medvik.cz/>
-     
-with ie.
-
-     PREFIX meshx: <http://mesh.inserm.fr/link/>
-
-Update the **mesh-skos-patch.ttl** file - replace in all the top level categories
-
-     skos:prefLabel "..."@cs ; 
-
-with terms in your language - ie:
-
-     skos:prefLabel "Organismes"@fr ; 
-
-Update this in mesh-base-skos.ttl to your external MeSH display link:
-
-     PREFIX linkMedvik: <https://medvik.cz/link/>
-     ...
-     # Extra link
-     BIND(IRI(CONCAT(STR(linkMedvik:), ?id)) AS ?extraLinkUrl)
+     skos:prefLabel "..."@lang ; 
 
 ## Creating the dataset
 
