@@ -84,8 +84,6 @@ You MUST use the **--graph** parameter - set it according to your mesh<lang>: pr
 tdb2_tdbloader --loc %FUSEKI_BASE%/databases/skosmos --graph=http://mesh.inserm.fr/ mesh-skos.ttl.gz
 ```
 
-Go to your \<FUSEKI_DATA_DIR\> (FUSEKI_BASE) directory.
-
 Run the indexation - Jena v5:
 ```
 java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=%FUSEKI_BASE%/configuration/skosmos.ttl
