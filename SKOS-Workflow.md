@@ -96,7 +96,7 @@ The **skosmos** dataset should be visible in the Fuseki Admin GUI - http://local
 
 Clone this repo https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/tree/main
 
-You can update the [skosmos-mesh.ttl](https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/blob/main/skosmos/config/skosmos-mesh.ttl) config file as you need.
+Update the [skosmos-mesh.ttl](https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/blob/main/skosmos/config/skosmos-mesh.ttl) config file as needed.
 
 Build the image:
 
