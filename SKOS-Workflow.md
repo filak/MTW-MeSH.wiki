@@ -22,7 +22,7 @@ Update the **mesh-skos-patch.ttl** file - add all @lang labels for your language
 
 Copy all 5 files into your \<FUSEKI_DATA_DIR\> (FUSEKI_BASE) directory.
 
-Stop your Fuseki instance.
+**Stop your Fuseki instance.**
 
 Run these 4 queries from commandline/terminal:
 
