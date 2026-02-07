@@ -71,6 +71,8 @@ The **skosmos** dataset should be visible in the Fuseki Admin GUI - http://local
 
 ## Running Skosmos
 
+https://github.com/NatLibFi/Skosmos
+
 > Requires Docker or Docker Desktop installed and running.
 
 Clone this repo https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/tree/main
