@@ -79,9 +79,9 @@ https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/blob/main/fuseki/config/skosmos.tt
 
 Go to your <IMPORT> directory and run the import into the **skosmos** database:
 
-You MUST use the **--graph** parameter - set it according to your mesh<lang>: prefix
+You MUST use the **--graph** parameter - use just the hostname part of your meshx: prefix - ie.
 ```
-tdb2_tdbloader --loc %FUSEKI_BASE%/databases/skosmos --graph=http://mesh.inserm.fr/ mesh-skos.ttl.gz
+tdb2_tdbloader --loc %FUSEKI_BASE%/databases/skosmos --graph=http://mesh.medvik.cz/ mesh-skos.ttl.gz
 ```
 
 Run the indexation - Jena v5:
