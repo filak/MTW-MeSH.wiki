@@ -32,10 +32,10 @@ with terms in your language - ie:
 
 Update this in mesh-base-skos.ttl to your external MeSH display link:
 
-     PREFIX Medvik: <https://medvik.cz/link/>
+     PREFIX linkMedvik: <https://medvik.cz/link/>
      ...
      # Extra link
-     BIND(IRI(CONCAT(STR(Medvik:), ?id)) AS ?extraLinkUrl)
+     BIND(IRI(CONCAT(STR(linkMedvik:), ?id)) AS ?extraLinkUrl)
 
 ## Creating the dataset
 
