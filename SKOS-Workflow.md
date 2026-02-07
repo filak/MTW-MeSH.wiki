@@ -12,8 +12,6 @@ Download all the files from:
 
 https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/meshcz/2026/SKOS/ and its sub directory **/sparql**
 
-**Necessary adjustments**
-
 Update the **mesh-skos-patch.ttl** file - add all @lang labels for your language.
 
      skos:prefLabel "..."@lang ; 
