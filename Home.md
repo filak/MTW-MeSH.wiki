@@ -4,7 +4,7 @@
 
 MTW stands for **Medical Subject Headings Translation Workflow** application.
 
-Czech versions of MeSH are published in RDF formats at https://github.com/NLK-NML/MeSH-CZ-RDF
+The Czech versions of MeSH are published in RDF formats at https://github.com/NLK-NML/MeSH-CZ-RDF
 
 # MTW App
 
