@@ -22,7 +22,9 @@ Copy all 5 files into your \<FUSEKI_DATA_DIR\> (FUSEKI_BASE) directory.
 
 **Stop your Fuseki instance.**
 
-Run these 4 queries from commandline/terminal:
+You can use the **skos_export** scripts from https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/meshcz/2026/SKOS
+
+or run the following 5 commands:
 
 ```
 tdb2_tdbquery --loc=databases/mesh --query=mesh-base-to-skos.rq --time > mesh-skos-base.ttl
