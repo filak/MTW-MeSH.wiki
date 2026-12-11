@@ -63,7 +63,7 @@ Development of MTW has been possible thanks to other open source projects, notab
 
 4. [Install and start MTW](https://github.com/filak/MTW-MeSH/wiki/Installation-on-Windows#mtw-installation)
 
-# Production deployment
+# Deployment
 
 ## Docker
 
