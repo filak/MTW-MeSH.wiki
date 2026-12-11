@@ -67,7 +67,9 @@ Development of MTW has been possible thanks to other open source projects, notab
 
 ## Docker
 
-There is a Docker container available - https://github.com/Inserm-IST/MTW-MeSH-Docker - big thanks to [@JulienBacquart](https://github.com/JulienBacquart)
+This Docker is **usable up to the MTW 1.7.7 version** - https://github.com/Inserm-IST/MTW-MeSH-Docker - big thanks to [@JulienBacquart](https://github.com/JulienBacquart) 
+
+Docker for MTW 1.8+ - TBD
 
 ## Windows
 
