@@ -1,3 +1,10 @@
+# MTW translation RDF model
+
+This page describes the public translation model. Use
+[Translation and approval workflow](Translation-and-approval-workflow) for the
+editorial process. Use [native RDF tasks](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#prerequisites)
+for installation and assembler setup.
+
 ## MTW Namespaces
 
 PREFIX **text:** \<http\://jena.apache.org/text#>
@@ -10,7 +17,9 @@ PREFIX **meshx:** \<configurable for each target language>
 
 PREFIX **mesht:** \<http\://www.medvik.cz/schema/mesh/vocab/#>
 
-See [mesh_Jena5.ttl](https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh_Jena5.ttl)
+Keep the source MeSH namespace separate from the target resource namespace.
+Choose a source namespace that matches the selected dataset year. Preserve
+existing target resource identifiers when updating or restoring a translation.
 
 ## Predicates
 
@@ -42,10 +51,13 @@ Language tag is used for non-english literal values ie. @cs
 
 **mesht:lexicalTag** - Term property
 
-*_mesht:lockedBy_ - Descriptor property 
-- if exists/true indicates a MTW user is working on the descriptor
+*_mesht:lockedBy_ - Descriptor property
+- identifies the user who reserved the descriptor for work
 
 **mesht:narrowerConcept** - Concept property
+
+**mesht:broaderConcept** - Concept property
+- links the descriptor's preferred source concept to a broader custom concept
 
 *_mesht:notTranslatable_ - Concept property 
 - if exists/true a MTW user stated the concept is not translatable
@@ -58,6 +70,9 @@ Language tag is used for non-english literal values ie. @cs
 
 **mesht:scopeNote** - Concept property
 
+**mesht:onlineNote**, **mesht:publicMeSHNote** - Descriptor note properties
+- availability of note fields depends on the workflow configuration
+
 **mesht:term** - Concept property
 
 **mesht:sourceNote** - Concept property
@@ -66,90 +81,61 @@ Language tag is used for non-english literal values ie. @cs
 *_mesht:translatorsNote_ - Concept/Descriptor property 
 - custom translators non-public/internal note
 
-## Examples [simplified]
+## SPARQL examples
 
-### Translated preferrered term 
+See the [SPARQL examples](https://github.com/filak/MTW-MeSH/tree/main/docs/sparql) in the repository.
 
-```
-mesh:M0025841 
-    mesht:preferredTerm   meshx:cze0019091
+## Simplified RDF examples
 
+These examples use the Czech target namespace. Use the namespace and language
+of the selected translation. The examples show selected triples, not complete
+records. UUID values are examples, not identifiers to reuse for new records.
+
+### Translated preferred term
+
+```turtle
+@prefix mesh: <http://id.nlm.nih.gov/mesh/> .
+@prefix meshx: <http://mesh.medvik.cz/link/> .
+@prefix mesht: <http://www.medvik.cz/schema/mesh/vocab/#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+mesh:M0025841 mesht:preferredTerm meshx:cze0019091 .
 meshx:cze0019091
-    mesht:prefLabel   "rotátorová manžeta"@cs
-
-meshx:cze0019091 
-    mesht:dateCreated   "2006-03-22"^^<http://www.w3.org/2001/XMLSchema#date>
-
-meshx:cze0019091
-    mesht:identifier   "cze0019091"
+    mesht:prefLabel "rotátorová manžeta"@cs ;
+    mesht:dateCreated "2006-03-22"^^xsd:date ;
+    mesht:identifier "cze0019091" .
 ```
 
-### Terms newly translated in MTW
-```
-### preferred term
-mesh:M000611436 
-    mesht:preferredTerm   meshx:3e0d87cf-fe1f-4909-ad4d-905eeaa1c3ae
+### Term created in MTW
 
-meshx:3e0d87cf-fe1f-4909-ad4d-905eeaa1c3ae 
-    mesht:prefLabel   "musculus teres minor"@cs 
+```turtle
+@prefix mesh: <http://id.nlm.nih.gov/mesh/> .
+@prefix meshx: <http://mesh.medvik.cz/link/> .
+@prefix mesht: <http://www.medvik.cz/schema/mesh/vocab/#> .
 
-meshx:3e0d87cf-fe1f-4909-ad4d-905eeaa1c3ae 
-    mesht:dateCreated   "2019-01-16"...
-
-mesh:M000611436 
-    mesht:scopeNote   "Pouzdro tvořené šlachami ... okolo podélné osy."@cs 
-
-### non-pref term
-mesh:M000611436 
-    mesht:term   meshx: 4eb3597d-dc66-498e-924f-77c822ff0c28
-
-meshx:4eb3597d-dc66-498e-924f-77c822ff0c28 
-    mesht:prefLabel   "malý sval oblý"@cs 
-
-meshx:4eb3597d-dc66-498e-924f-77c822ff0c28 
-    mesht:dateCreated   "2019-01-16"...
+mesh:M000611436
+    mesht:preferredTerm meshx:3e0d87cf-fe1f-4909-ad4d-905eeaa1c3ae ;
+    mesht:scopeNote "Pouzdro tvořené šlachami svalů."@cs .
+meshx:3e0d87cf-fe1f-4909-ad4d-905eeaa1c3ae
+    mesht:prefLabel "musculus teres minor"@cs .
 ```
 
-### Custom concept for D018153 "Czech Republic" 
+### Custom concept
+
+```turtle
+@prefix mesh: <http://id.nlm.nih.gov/mesh/> .
+@prefix meshx: <http://mesh.medvik.cz/link/> .
+@prefix mesht: <http://www.medvik.cz/schema/mesh/vocab/#> .
+
+mesh:D018153 mesht:concept meshx:4ffb2f83-16fe-4e6e-88d1-58aaa32306fd .
+mesh:M0027363 mesht:narrowerConcept meshx:4ffb2f83-16fe-4e6e-88d1-58aaa32306fd .
+meshx:4ffb2f83-16fe-4e6e-88d1-58aaa32306fd
+    mesht:identifier "F20210002" ;
+    mesht:scopeNote "Krátká forma názvu České republiky."@cs ;
+    mesht:scopeNote "Short form name of the Czech Republic."@en ;
+    mesht:translatorsNote "Editorial justification for this custom concept."@en ;
+    mesht:preferredTerm meshx:5e1bb9ea-68ca-4848-b1af-bd5d4ca3eabf ;
+    mesht:term meshx:55792212-383e-47da-b0dd-5655543ae476 .
+meshx:5e1bb9ea-68ca-4848-b1af-bd5d4ca3eabf mesht:prefLabel "Česko"@cs .
+meshx:55792212-383e-47da-b0dd-5655543ae476 mesht:prefLabel "Czechia"@en .
 ```
-mesh:D018153
-    mesht:concept   meshx:4ffb2f83-16fe-4e6e-88d1-58aaa32306fd 
-
-mesh:M0027363
-    mesht:narrowerConcept   meshx:4ffb2f83-16fe-4e6e-88d1-58aaa32306fd
-
-# concept props
-meshx:4ffb2f83-16fe-4e6e-88d1-58aaa32306fd
-    mesht:identifier   "F20210002"
-
-meshx:4ffb2f83-16fe-4e6e-88d1-58aaa32306fd
-    mesht:scopeNote   "Krátká forma (úřední) názvu České republiky."@cs
- 
-meshx:4ffb2f83-16fe-4e6e-88d1-58aaa32306fd	
-    mesht:scopeNote   "Short form name (official) of the Czech Republic."@en 
-
-meshx:4ffb2f83-16fe-4e6e-88d1-58aaa32306fd
-    mesht:translatorsNote   "[justification for the Custom concept] Short form name (official) of the Czech Republic."@en
-
-meshx:4ffb2f83-16fe-4e6e-88d1-58aaa32306fd
-    mesht:preferredTerm   meshx:5e1bb9ea-68ca-4848-b1af-bd5d4ca3eabf
-
-meshx:4ffb2f83-16fe-4e6e-88d1-58aaa32306fd
-    mesht:term   meshx:55792212-383e-47da-b0dd-5655543ae476
-
-# preferred term props
-meshx:5e1bb9ea-68ca-4848-b1af-bd5d4ca3eabf
-    mesht:prefLabel   "Česko"@cs 
-
-meshx:5e1bb9ea-68ca-4848-b1af-bd5d4ca3eabf
-    mesht:dateCreated "2019-11-22"^^http://www.w3.org/2001/XMLSchema#date 
-
-# term props
-meshx:55792212-383e-47da-b0dd-5655543ae476
-    mesht:prefLabel   "Czechia"@en 
-
-meshx:55792212-383e-47da-b0dd-5655543ae476
-    mesht:dateCreated "2019-11-22"^^http://www.w3.org/2001/XMLSchema#date 
-
-```
-

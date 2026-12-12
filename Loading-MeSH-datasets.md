@@ -1,9 +1,14 @@
 # Before any data loading
 
+Use [native RDF tasks](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md)
+for the maintained load, restore, and update procedures. Use the
+[standalone tool reference](https://github.com/filak/MTW-MeSH/blob/main/src/tools/README.md)
+for tool arguments and input limitations.
+
 Jena assembler config file <**MTW_HOME_DIR**>/instance/conf/mesh.ttl **MUST BE** set up properly ! 
 
 **Jena 5**
-https://github.com/filak/MTW-MeSH/blob/master/flask-app/instance/conf/mesh_Jena5.ttl
+https://github.com/filak/MTW-MeSH/blob/main/instance/conf/mesh_Jena5.ttl
 
 Copy the file to <**MTW_HOME_DIR**>/instance/conf/ and rename it as **mesh.ttl**
 
@@ -27,91 +32,66 @@ Adjust the paths in **mesh.ttl** to your <**FUSEKI_DATA_DIR**>
 
 # Get the official MeSH RDF dataset
 
-URL for downloading of the official MeSH RDF datasets: https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/
+Choose the English source for the intended MeSH year. The official RDF files are
+available from [NLM](https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/).
+Check the year and namespace of a generic `mesh.nt.gz` file before selecting it.
 
-## ! IMPORTANT NOTICE !
+A [prepared complete source dataset](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/)
+can be another input choice. Review its year, namespace, and inactive-record
+coverage before use. Record which source was selected.
 
-**As of this writing - January 2026 - the master dataset mesh.nt.gz seems outdated** 
+## Step 1: Get the latest MeSH RDF
 
-> You can follow the steps in this section or just skip it and [download the complete MeSH datasets](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/).
+Match the source year to the intended translation period. Decide whether the
+source identifiers will retain a year-specific namespace or use an unversioned
+namespace. Preserve that choice consistently across the English data and any
+supplements. See the [public RDF model](RDF-MTW-Data-model).
 
-## Step 1: Get the latest MeSH RDF 
-
-Download the https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/2026/mesh2026.nt.gz and
-
-- update the namespace using MTW script [tools/update-ns.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/update-ns.py)
-
-      py tools/update-ns.py mesh2026.nt.gz http://id.nlm.nih.gov/mesh/2026/ http://id.nlm.nih.gov/mesh/ mesh.nt.gz
+Use the repository's [English source preparation procedure](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#2-prepare-the-english-source)
+for file staging, an approved namespace conversion, and validation.
 
 ## Step 2: Create the inactive items RDF datasets
 
-Run this script [tools/mesh-get-inactive.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-get-inactive.py) to query and download the inactive triples from https://id.nlm.nih.gov/mesh/sparql endpoint:
+Inactive and newly deleted source records support review of historical
+translations and references. Check the selected source's existing coverage
+before deciding which additional records are needed.
 
-- output: **mesh_inactive.ttl**
+Inactive records from the NLM endpoint and newly deleted records identified by an
+annual change report serve different purposes. The latter can require source
+records from the previous dataset. Review those records with the translating team.
+Keep English source supplements separate from target-language translation RDF.
 
-       py tools/mesh-get-inactive.py
-
-Run this script [tools/mesh-extract-deleted.py](https://github.com/filak/MTW-MeSH/blob/master/flask-app/tools/mesh-extract-deleted.py) to extract the inactive triples from your MTW backup and **deleted_mh.txt** report provided from Bethesda:
-
-- output: **mesh_inactive_new.nt**
-
-       py tools/mesh-extract-deleted.py your-mtw-backup.nq.gz deleted_mh.txt
+Use [inactive-record preparation](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#3-prepare-optional-inactive-records)
+for the download and extraction procedure and supported input formats.
 
 ## Step 3: Merge and gzip the RDF datasets
 
-Move the mesh_inactive.ttl and mesh.nt.gz files into a directory and run:
+The accepted source should cover the chosen year and the required inactive
+records with consistent source identifiers. Review the combined result before
+using it for an initial load or an annual update.
 
-     riot --output=TTL mesh.nt.gz mesh_inactive.ttl mesh_inactive_new.nt > mesh_complete.ttl | gzip > mesh_complete.ttl.gz
+Use [merge and validation](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#4-merge-and-validate-the-source)
+for the operational steps. The prepared source can be plain or gzip-compressed
+N-Triples. Keep the original inputs and the record of preparation decisions.
 
-Copy the file **mesh_complete.ttl.gz** to your <**IMPORT**> directory
-
-Continue to [Import the RDF datasets](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets) section.
-
-          
 # Get the translation RDF dataset for your language
 
-> If you have not translated MeSH before you can proceed to [Import](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets).
+For a new translation without existing target-language data, start with the
+selected English source. For an existing MTW installation, retain its matching
+translation data and resource identifiers when updating or recovering it.
 
 ## Convert the official UMLS TSV file
 
-Use the **trans_only_YYYY_extended.txt** and convert it with the **mesh-trx2nt** tool.
+A supplied extended UMLS TSV translation is another possible starting point.
+Its target language and target namespace must match the intended translation in
+the MTW app. Conversion creates new resource identifiers; a complete dataset
+backup remains the input for recovering an existing installation.
 
-The file MUST have the following columns/items:
-
-    DescriptorUI | ConceptUI | Language | TermType | String | TermUI | ScopeNote | Tree | Created | Relation | ParentCUI	
-
-- the header row is optional
-- the TermUI column is always empty
-- the Relation and ParentCUI need to be present at rows with *Custom Concepts* (ConceptUI starts with **F...**) and TermType **PEP** only
-
-Display help - open CMD and run:
-    
-     mesh-trx2nt -h
-
-```
-usage: mesh-trx2nt inputFile langcode meshxPrefix [options]
-
-Extracting translation dataset from NLM UMLS text file [trans_only_2023_expanded.txt]
-
-positional arguments:
-  inputFile    NLM UMLS text file name (plain or gzipped)
-  langcode     Language code
-  meshxPrefix  MeSH Translation namespace prefix ie. http://my.mesh.com/id/
-
-options:
-  -h, --help   show this help message and exit
-  --out OUT    Output file name prefix
-```
-
-**IMPORTANT**
-
-The **langcode** parameter **MUST be the same** as the **TARGET_LANG** value in your **mtw.ini config file** ! 
-
-The **meshxPrefix** parameter **MUST be the same** as the **TARGET_NS** value in your **mtw.ini config file** ! 
-
-**Run the conversion** - open CMD and run (just an example):
-    
-     mesh-trx2nt trans_only_2023_extended.txt fr http://id.mesh.fr/ 
+Use the [TSV column and tool reference](https://github.com/filak/MTW-MeSH/blob/main/src/tools/README.md#extended-umls-tsv-input)
+and [translation preparation procedure](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#5-prepare-optional-translation-input)
+for the required format, conversion, and output checks.
+Continue with the repository's [prepared-input handoff](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#6-hand-off-the-prepared-inputs)
+for the applicable loading or update procedure.
 
 # Import the RDF datasets
 
@@ -145,7 +125,7 @@ The **meshxPrefix** parameter **MUST be the same** as the **TARGET_NS** value in
     
         java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=%FUSEKI_BASE%/configuration/mesh.ttl
     
-4. [Start Fuseki server](https://github.com/filak/MTW-MeSH/wiki/Running-Fuseki-server) instance
+4. [Start and check Fuseki](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#serve-and-check).
 
 # Load data from a backup
 

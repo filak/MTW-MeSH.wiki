@@ -1,5 +1,13 @@
 # MeSH RDF
 
+Use [Translation and approval workflow](Translation-and-approval-workflow) for
+editorial readiness. The operational sequence below describes legacy deployments.
+Use [native RDF tasks](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#annual-update)
+or [Docker operations](https://github.com/filak/MTW-MeSH/blob/main/docs/docker.md#update-annual-rdf)
+for the update procedure and [maintenance and recovery](https://github.com/filak/MTW-MeSH/blob/main/docs/operations.md)
+for recovery.
+Keep the previous RDF storage when updating. Follow the repository procedure.
+
 1. Download the official MeSH RDF dataset https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#get-the-official-mesh-rdf-dataset
 
 2. **ALWAYS** perform the checks and resolve any issues in MTW - ie. duplicates, locks, pending changes etc.
@@ -30,7 +38,7 @@
 
 # UMLS Data exports
 
-NML Bethesda distributes the UMLS MeSH exports as CSV text files usually in autumn.
+NLM Bethesda distributes the UMLS MeSH change reports for annual review.
 
 For better understanding all the data changes it is recommended to upload some of the files to Google Drive sheets and share it with the translating team.
 
@@ -43,11 +51,11 @@ For better understanding all the data changes it is recommended to upload some o
 
       DescriptorUI;ConceptUI;Language;Term Type;String;TermUI;ScopeNote;Tree;Change Type;Browser;MTW;TrxTerm;TrxNotes;TrxScopeNote
       
-- conceptUI_diff.txt => **Concepts_Changes** - after adding [Fx columns](https://github.com/filak/MTW-MeSH/wiki/MeSH-Annual-Updates/_edit#functions-fx-for-additional-columns) select values for **TermType** filter: **MH, PEP, ET**
+- conceptUI_diff.txt => **Concepts_Changes** - after adding [Fx columns](#functions-fx-for-additional-columns) select values for **TermType** filter: **MH, PEP, ET**
 
       DescriptorUI;ConceptUI;Language;Term Type;String;ScopeNote;Change Type;Browser;MTW;TrxTerm;TrxNotes
 
-- changed_marked.txt => **MH_Changed** list - after adding [Fx columns](https://github.com/filak/MTW-MeSH/wiki/MeSH-Annual-Updates/_edit#functions-fx-for-additional-columns) select values for **ChangeType** filter: **UPDATED_MH, UPDATED_MH/UPDATED_ScopeNote, UPDATED_ScopeNote, DELETED_ROW, NEW_ROW**
+- changed_marked.txt => **MH_Changed** list - after adding [Fx columns](#functions-fx-for-additional-columns) select values for **ChangeType** filter: **UPDATED_MH, UPDATED_MH/UPDATED_ScopeNote, UPDATED_ScopeNote, DELETED_ROW, NEW_ROW**
 
       DescriptorUI;ConceptUI;Language;Term Type;String;TermUI;ScopeNote;Tree;Change Type;Browser;MTW;TrxTerm;TrxNotes
 
@@ -69,7 +77,7 @@ Add filters - Data > Add filter
 
 # Translation strategy
 
-You can use the following strategy to prioritize the work on the translation (in combination with the [MTW Dashboard](https://raw.githubusercontent.com/filak/MTW-MeSH/master/screenshots/mtw-man-intro.png)):
+You can use the following strategy to prioritize the work on the translation (in combination with the [MTW Dashboard](https://raw.githubusercontent.com/filak/MTW-MeSH/main/docs/screenshots/mtw-man-intro.png)):
 
 1. MH_New - Term Type MH - translate main heading term (and scope note if applicable)
 2. MH_New - Term Type PEP - translate terms

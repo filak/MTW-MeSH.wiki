@@ -2,7 +2,12 @@
 
 > Work in progress ... Feedback is kindly welcomed !
 
-This workflow is intended to be run annualy when your MeSH translation is ready to be published.
+Use this workflow each year when your MeSH translation is ready for publication.
+
+Complete [translation and approval review](Translation-and-approval-workflow#check-publication-readiness)
+before publication. The command examples below are legacy instructions pending
+replacement with links to their owning projects. Check the selected data year
+and deployment before using them.
 
 Update the MeSH version year as applicable.
 
@@ -14,7 +19,7 @@ https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/meshcz/2026/SKOS/ and its sub d
 
 Update the **mesh-skos-patch.ttl** file - add all @lang labels for your language.
 
-     skos:prefLabel "..."@lang ; 
+     skos:prefLabel "..."@lang ;
 
 ## Creating the dataset
 
@@ -39,7 +44,7 @@ tdb2_tdbquery --loc=databases/mesh --query=mesh-rest-to-skos.rq --time > mesh-sk
 tdb2_tdbquery --loc=databases/mesh --query=mesh-scr-to-skos.rq --time > mesh-skos-scr.ttl
 ```
 
-Combine the results + mesh-skos-patch.ttl into one TURTLE **mesh-skos.ttl** file: 
+Combine the results + mesh-skos-patch.ttl into one TURTLE **mesh-skos.ttl** file:
 ```
 riot --out=TTL mesh-skos-patch.ttl mesh-skos-base.ttl mesh-skos-qual.ttl mesh-skos-rest.ttl mesh-skos-scr.ttl > mesh-skos.ttl
 ```
@@ -90,13 +95,3 @@ Run the container:
      docker-compose -f docker-skosmos.yaml up
 
 Enjoy Skosmos at:  http://localhost:8080
-
-
-
-
-
-
-
-
-
-
