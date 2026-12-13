@@ -5,10 +5,7 @@ for the maintained load, restore, and update procedures. Use the
 [standalone tool reference](https://github.com/filak/MTW-MeSH/blob/main/src/tools/README.md)
 for tool arguments and input limitations.
 
-Jena assembler config file <**MTW_HOME_DIR**>/instance/conf/mesh.ttl **MUST BE** set up properly ! 
-
-**Jena 5**
-https://github.com/filak/MTW-MeSH/blob/main/instance/conf/mesh_Jena5.ttl
+Jena assembler config file <**MTW_HOME_DIR**>/instance/conf/mesh.ttl **MUST BE** set up properly !
 
 Copy the file to <**MTW_HOME_DIR**>/instance/conf/ and rename it as **mesh.ttl**
 
@@ -100,7 +97,7 @@ for the applicable loading or update procedure.
     Run the validation:
 
     > No output = dataset is OK
-        
+
         riot --validate *.gz
 
 1. Move the input files into a versioned <**IMPORT**> directory ie.  .../MeSH-data/2023/import/
@@ -108,23 +105,23 @@ for the applicable loading or update procedure.
 2. Load the MeSH datatset(s) into Apache Jena
 
     **Stop Fuseki server instance (if running)**
-    
+
     Go to your <**IMPORT**> directory
-    
+
     Run the import:
-        
+
         tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh mesh.nt.gz mtw-trx_ ...
-    
+
     or if you do not have the translation then just:
-    
+
         tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh mesh.nt.gz
 
 3. Create Fuseki search index
 
-    Run the indexation with Jena v5: 
-    
+    Run the indexation with Jena v5:
+
         java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=%FUSEKI_BASE%/configuration/mesh.ttl
-    
+
 4. [Start and check Fuseki](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#serve-and-check).
 
 # Load data from a backup
@@ -133,18 +130,18 @@ for the applicable loading or update procedure.
 
 2. **Stop your Fuseki instance**
 
-3. Go to your <**FUSEKI_DATA_DIR**> 
+3. Go to your <**FUSEKI_DATA_DIR**>
 and make sure the <**mesh**> directories under datatabases and indexes dirs are empty !
 
-Run the import: 
+Run the import:
 
 ```
 tdb2_tdbloader --loc %FUSEKI_BASE%/databases/mesh %FUSEKI_BASE%/backups/mesh_YYYY-MM-DD_....nq.gz
 ```
 
-Create the search index - Jena v5 - run: 
+Create the search index - Jena v5 - run:
 
-```    
+```
 java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=configuration/mesh.ttl
 ```
 
