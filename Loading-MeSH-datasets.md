@@ -1,8 +1,8 @@
 # Before any data loading
 
-Use [native RDF tasks](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md)
+Use [native RDF tasks](https://github.com/filak/MTW-MeSH/blob/master/docs/rdf.md)
 for the maintained load, restore, and update procedures. Use the
-[standalone tool reference](https://github.com/filak/MTW-MeSH/blob/main/src/tools/README.md)
+[standalone tool reference](https://github.com/filak/MTW-MeSH/blob/master/src/tools/README.md)
 for tool arguments and input limitations.
 
 Jena assembler config file <**MTW_HOME_DIR**>/instance/conf/mesh.ttl **MUST BE** set up properly !
@@ -33,7 +33,7 @@ Choose the English source for the intended MeSH year. The official RDF files are
 available from [NLM](https://nlmpubs.nlm.nih.gov/projects/mesh/rdf/).
 Check the year and namespace of a generic `mesh.nt.gz` file before selecting it.
 
-A [prepared complete source dataset](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/main/original/)
+A [prepared complete source dataset](https://github.com/NLK-NML/MeSH-CZ-RDF/tree/master/original/)
 can be another input choice. Review its year, namespace, and inactive-record
 coverage before use. Record which source was selected.
 
@@ -44,7 +44,7 @@ source identifiers will retain a year-specific namespace or use an unversioned
 namespace. Preserve that choice consistently across the English data and any
 supplements. See the [public RDF model](RDF-MTW-Data-model).
 
-Use the repository's [English source preparation procedure](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#2-prepare-the-english-source)
+Use the repository's [English source preparation procedure](https://github.com/filak/MTW-MeSH/blob/master/docs/rdf.md#2-prepare-the-english-source)
 for file staging, an approved namespace conversion, and validation.
 
 ## Step 2: Create the inactive items RDF datasets
@@ -58,7 +58,7 @@ annual change report serve different purposes. The latter can require source
 records from the previous dataset. Review those records with the translating team.
 Keep English source supplements separate from target-language translation RDF.
 
-Use [inactive-record preparation](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#3-prepare-optional-inactive-records)
+Use [inactive-record preparation](https://github.com/filak/MTW-MeSH/blob/master/docs/rdf.md#3-prepare-optional-inactive-records)
 for the download and extraction procedure and supported input formats.
 
 ## Step 3: Merge and gzip the RDF datasets
@@ -67,7 +67,7 @@ The accepted source should cover the chosen year and the required inactive
 records with consistent source identifiers. Review the combined result before
 using it for an initial load or an annual update.
 
-Use [merge and validation](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#4-merge-and-validate-the-source)
+Use [merge and validation](https://github.com/filak/MTW-MeSH/blob/master/docs/rdf.md#4-merge-and-validate-the-source)
 for the operational steps. The prepared source can be plain or gzip-compressed
 N-Triples. Keep the original inputs and the record of preparation decisions.
 
@@ -84,10 +84,10 @@ Its target language and target namespace must match the intended translation in
 the MTW app. Conversion creates new resource identifiers; a complete dataset
 backup remains the input for recovering an existing installation.
 
-Use the [TSV column and tool reference](https://github.com/filak/MTW-MeSH/blob/main/src/tools/README.md#extended-umls-tsv-input)
-and [translation preparation procedure](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#5-prepare-optional-translation-input)
+Use the [TSV column and tool reference](https://github.com/filak/MTW-MeSH/blob/master/src/tools/README.md#extended-umls-tsv-input)
+and [translation preparation procedure](https://github.com/filak/MTW-MeSH/blob/master/docs/rdf.md#5-prepare-optional-translation-input)
 for the required format, conversion, and output checks.
-Continue with the repository's [prepared-input handoff](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#6-hand-off-the-prepared-inputs)
+Continue with the repository's [prepared-input handoff](https://github.com/filak/MTW-MeSH/blob/master/docs/rdf.md#6-hand-off-the-prepared-inputs)
 for the applicable loading or update procedure.
 
 # Import the RDF datasets
@@ -122,7 +122,7 @@ for the applicable loading or update procedure.
 
         java --add-modules jdk.incubator.vector -cp %FUSEKI_HOME%/fuseki-server.jar jena.textindexer --desc=%FUSEKI_BASE%/configuration/mesh.ttl
 
-4. [Start and check Fuseki](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#serve-and-check).
+4. [Start and check Fuseki](https://github.com/filak/MTW-MeSH/blob/master/docs/rdf.md#serve-and-check).
 
 # Load data from a backup
 

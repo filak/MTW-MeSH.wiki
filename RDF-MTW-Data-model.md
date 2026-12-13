@@ -2,7 +2,7 @@
 
 This page describes the public translation model. Use
 [Translation and approval workflow](Translation-and-approval-workflow) for the
-editorial process. Use [native RDF tasks](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#prerequisites)
+editorial process. Use [native RDF tasks](https://github.com/filak/MTW-MeSH/blob/master/docs/rdf.md#prerequisites)
 for installation and assembler setup.
 
 ## MTW Namespaces
@@ -27,7 +27,7 @@ Language tag is used for non-english literal values ie. @cs
 
 > \* Denotes custom predicates - otherwise a property has the same definition and usage as the [official meshv:predicates](https://hhs.github.io/meshrdf/predicates)
 
-**mesht:active** - Custom Concept/Terms property 
+**mesht:active** - Custom Concept/Terms property
 - present only when Concept/Term has been deleted - always: false
 
 **mesht:annotation** - Descriptor property
@@ -45,7 +45,7 @@ Language tag is used for non-english literal values ie. @cs
 **mesht:historyNote** - Descriptor property
 
 **mesht:identifier** - Term property
-- kept for the archiving purpose (retained from the original MESH XML dataset) 
+- kept for the archiving purpose (retained from the original MESH XML dataset)
 - not used with newly translated terms as this identifier is optional in UMLS TSV spec
 - might be generated in future if required - #TBD
 
@@ -59,7 +59,7 @@ Language tag is used for non-english literal values ie. @cs
 **mesht:broaderConcept** - Concept property
 - links the descriptor's preferred source concept to a broader custom concept
 
-*_mesht:notTranslatable_ - Concept property 
+*_mesht:notTranslatable_ - Concept property
 - if exists/true a MTW user stated the concept is not translatable
 
 **mesht:prefLabel** - Term property
@@ -78,12 +78,12 @@ Language tag is used for non-english literal values ie. @cs
 **mesht:sourceNote** - Concept property
 - information sources used for the translation
 
-*_mesht:translatorsNote_ - Concept/Descriptor property 
+*_mesht:translatorsNote_ - Concept/Descriptor property
 - custom translators non-public/internal note
 
 ## SPARQL examples
 
-See the [SPARQL examples](https://github.com/filak/MTW-MeSH/tree/main/docs/sparql) in the repository.
+See the [SPARQL examples](https://github.com/filak/MTW-MeSH/tree/master/docs/sparql) in the repository.
 
 ## Simplified RDF examples
 

@@ -61,12 +61,12 @@ Use [Loading MeSH datasets](Loading-MeSH-datasets) for dataset choices and
 
 Choose the installation guide for your deployment:
 
-- [Install and run MTW on Windows](https://github.com/filak/MTW-MeSH/blob/main/docs/windows.md)
-- [Docker installation and operations](https://github.com/filak/MTW-MeSH/blob/main/docs/docker.md)
+- [Install and run MTW on Windows](https://github.com/filak/MTW-MeSH/blob/master/docs/windows.md)
+- [Docker installation and operations](https://github.com/filak/MTW-MeSH/blob/master/docs/docker.md)
 
 For an existing installation, use the
-[legacy Windows upgrade guide](https://github.com/filak/MTW-MeSH/blob/main/docs/windows-legacy-upgrade.md)
-or [legacy Docker upgrade guide](https://github.com/filak/MTW-MeSH/blob/main/docs/docker-legacy-upgrade.md).
+[legacy Windows upgrade guide](https://github.com/filak/MTW-MeSH/blob/master/docs/windows-legacy-upgrade.md)
+or [legacy Docker upgrade guide](https://github.com/filak/MTW-MeSH/blob/master/docs/docker-legacy-upgrade.md).
 The remaining deployment notes below describe legacy setups.
 
 # Deployment
@@ -75,11 +75,11 @@ The remaining deployment notes below describe legacy setups.
 
 This Docker is **usable up to the MTW 1.7.7 version** - https://github.com/Inserm-IST/MTW-MeSH-Docker - big thanks to [@JulienBacquart](https://github.com/JulienBacquart)
 
-For the current Docker installation, see [Docker installation and operations](https://github.com/filak/MTW-MeSH/blob/main/docs/docker.md).
+For the current Docker installation, see [Docker installation and operations](https://github.com/filak/MTW-MeSH/blob/master/docs/docker.md).
 
 ## Windows
 
-See [Windows installation and operations](https://github.com/filak/MTW-MeSH/blob/main/docs/windows.md).
+See [Windows installation and operations](https://github.com/filak/MTW-MeSH/blob/master/docs/windows.md).
 
 # Support
 
@@ -87,4 +87,4 @@ Please use the [Issues](https://github.com/filak/MTW-MeSH/issues).
 
 # License
 
-[MIT](https://github.com/filak/MTW-MeSH/blob/main/LICENSE)
+[MIT](https://github.com/filak/MTW-MeSH/blob/master/LICENSE)

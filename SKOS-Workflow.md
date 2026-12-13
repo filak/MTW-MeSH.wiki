@@ -55,7 +55,7 @@ Gzip the **mesh-skos.ttl** file and copy it into your <IMPORT> (**_imports**) di
 
 Download the **skosmos.ttl* Jena config file:
 
-https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/blob/main/fuseki/config/skosmos.ttl
+https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/blob/master/fuseki/config/skosmos.ttl
 
 - update the tdb2:location and text:directory **to match your Fuseki data directory path** (same path as in your mesh.ttl)
 - copy the config file into the Fuseki **configuration** directory
@@ -84,7 +84,7 @@ https://github.com/NatLibFi/Skosmos
 
 Clone this repo https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/tree/main
 
-Update the [skosmos-mesh.ttl](https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/blob/main/skosmos/config/skosmos-mesh.ttl) config file as needed.
+Update the [skosmos-mesh.ttl](https://github.com/NLK-NML/MeSH-CZ-RDF-Docker/blob/master/skosmos/config/skosmos-mesh.ttl) config file as needed.
 
 Build the image:
 

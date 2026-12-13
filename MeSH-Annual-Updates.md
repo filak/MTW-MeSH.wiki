@@ -2,9 +2,9 @@
 
 Use [Translation and approval workflow](Translation-and-approval-workflow) for
 editorial readiness. The operational sequence below describes legacy deployments.
-Use [native RDF tasks](https://github.com/filak/MTW-MeSH/blob/main/docs/rdf.md#annual-update)
-or [Docker operations](https://github.com/filak/MTW-MeSH/blob/main/docs/docker.md#update-annual-rdf)
-for the update procedure and [maintenance and recovery](https://github.com/filak/MTW-MeSH/blob/main/docs/operations.md)
+Use [native RDF tasks](https://github.com/filak/MTW-MeSH/blob/master/docs/rdf.md#annual-update)
+or [Docker operations](https://github.com/filak/MTW-MeSH/blob/master/docs/docker.md#update-annual-rdf)
+for the update procedure and [maintenance and recovery](https://github.com/filak/MTW-MeSH/blob/master/docs/operations.md)
 for recovery.
 Keep the previous RDF storage when updating. Follow the repository procedure.
 
@@ -17,7 +17,7 @@ Keep the previous RDF storage when updating. Follow the repository procedure.
 4. **BACKUP** your <**mesh**> dataset using Fuseki interface
 
 5. Extract the translation from the backup using **mesh-nt2trx** tool - run:
-    
+
         mesh-nt2trx %FUSEKI_BASE%/backups/mesh_YYYY-MM-DD_....nq.gz
 
 6. **Stop MTW Server and MTW Worker services**
@@ -26,7 +26,7 @@ Keep the previous RDF storage when updating. Follow the repository procedure.
 
 8. **Update MTW config file**  for new target year/period
 
-    <MTW_HOME_DIR>/instance/conf/mtw.ini 
+    <MTW_HOME_DIR>/instance/conf/mtw.ini
 
 9. Follow the steps in [Import the RDF datasets](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets)
 
@@ -50,7 +50,7 @@ For better understanding all the data changes it is recommended to upload some o
 - new_mh.txt => **MH_New** list
 
       DescriptorUI;ConceptUI;Language;Term Type;String;TermUI;ScopeNote;Tree;Change Type;Browser;MTW;TrxTerm;TrxNotes;TrxScopeNote
-      
+
 - conceptUI_diff.txt => **Concepts_Changes** - after adding [Fx columns](#functions-fx-for-additional-columns) select values for **TermType** filter: **MH, PEP, ET**
 
       DescriptorUI;ConceptUI;Language;Term Type;String;ScopeNote;Change Type;Browser;MTW;TrxTerm;TrxNotes
@@ -77,7 +77,7 @@ Add filters - Data > Add filter
 
 # Translation strategy
 
-You can use the following strategy to prioritize the work on the translation (in combination with the [MTW Dashboard](https://raw.githubusercontent.com/filak/MTW-MeSH/main/docs/screenshots/mtw-man-intro.png)):
+You can use the following strategy to prioritize the work on the translation (in combination with the [MTW Dashboard](https://raw.githubusercontent.com/filak/MTW-MeSH/master/docs/screenshots/mtw-man-intro.png)):
 
 1. MH_New - Term Type MH - translate main heading term (and scope note if applicable)
 2. MH_New - Term Type PEP - translate terms
