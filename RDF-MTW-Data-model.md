@@ -18,8 +18,11 @@ PREFIX **meshx:** \<configurable for each target language>
 PREFIX **mesht:** \<http\://www.medvik.cz/schema/mesh/vocab/#>
 
 Keep the source MeSH namespace separate from the target resource namespace.
-Choose a source namespace that matches the selected dataset year. Preserve
-existing target resource identifiers when updating or restoring a translation.
+When the management CLI loads new English data, it converts versioned NLM
+MeSH prefixes such as `http://id.nlm.nih.gov/mesh/2026/` to
+`http://id.nlm.nih.gov/mesh/`. A full RDF restore preserves the original
+namespaces. Check the [RDF input rules](https://github.com/filak/MTW-MeSH/blob/master/docs/cli.md#rdf-input-formats)
+and keep existing target identifiers when carrying translations forward.
 
 ## Predicates
 
@@ -83,7 +86,9 @@ Language tag is used for non-english literal values ie. @cs
 
 ## SPARQL examples
 
-See the [SPARQL examples](https://github.com/filak/MTW-MeSH/tree/master/docs/sparql) in the repository.
+You can use the [SPARQL examples](https://github.com/filak/MTW-MeSH/blob/master/docs/sparql/README.md) to inspect a descriptor,
+check translation coverage or find duplicate labels. Substitute your identifiers,
+language tags and namespaces. Use the MTW app's managed exports for publication.
 
 ## Simplified RDF examples
 

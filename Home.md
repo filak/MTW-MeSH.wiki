@@ -6,11 +6,11 @@ MTW stands for **Medical Subject Headings Translation Workflow** application.
 
 The Czech versions of MeSH are published in RDF formats at https://github.com/NLK-NML/MeSH-CZ-RDF
 
-# MTW App
+# MTW app
 
-NLM has deprecated its legacy *MeSH Translation Maintenance System* (MTMS) by the end of 2018 leaving the translating organizations virtually empty-handed. Fortunately NLM provides a [linked data](https://id.nlm.nih.gov/mesh/) representation of the MeSH vocabulary, so the open source application for supporting the MeSH translation has been developed for ***National Medical Library*** (**[NML](https://nlk.cz)**, Prague, Czech Republic). The MTW App has been used **in production since January 2019**.
+NLM has deprecated its legacy *MeSH Translation Maintenance System* (MTMS) by the end of 2018 leaving the translating organizations virtually empty-handed. Fortunately NLM provides a [linked data](https://id.nlm.nih.gov/mesh/) representation of the MeSH vocabulary, so the open source application for supporting the MeSH translation has been developed for ***National Medical Library*** (**[NML](https://nlk.cz)**, Prague, Czech Republic). The MTW app has been used **in production since January 2019**.
 
-The MTW App is also being used at ***French Biomedical Research Institute*** [Inserm](https://inserm.fr/en).
+The MTW app is also being used at ***French Biomedical Research Institute*** [Inserm](https://inserm.fr/en).
 
 ## Advantages of using RDF
 
@@ -37,9 +37,9 @@ The MTW App is also being used at ***French Biomedical Research Institute*** [In
 * compare & diff descriptor versions
 * custom concepts support
 * complete audit & changes approval
-* approval process/workflow
+* [translation and approval workflow](Translation-and-approval-workflow)
 * reporting & user management
-* user roles based workflow: viewer, contributor, editor, manager
+* user roles based workflow: viewer, contributor, editor, manager, administrator
 * duplicate terms checking & other data consistency checks
 * exports to UMLS TSV, JSON, XML, MARC21 etc.
 
@@ -51,7 +51,7 @@ Development of MTW has been possible thanks to other open source projects, notab
 * Web framework - Python: Flask & Jinja2 templates
 * WSGI server - Python:   Waitress
 * Frontend: Bootstrap & Bootswatch
-* Database: SQLite
+* [Management database](https://github.com/filak/MTW-MeSH/blob/master/docs/database.md) for users and workflow history — SQLite (default), MSSQL or PostgreSQL
 
 # Getting started
 
@@ -64,22 +64,23 @@ Choose the installation guide for your deployment:
 - [Install and run MTW on Windows](https://github.com/filak/MTW-MeSH/blob/master/docs/windows.md)
 - [Docker installation and operations](https://github.com/filak/MTW-MeSH/blob/master/docs/docker.md)
 
-For an existing installation, use the
-[legacy Windows upgrade guide](https://github.com/filak/MTW-MeSH/blob/master/docs/windows-legacy-upgrade.md)
-or [legacy Docker upgrade guide](https://github.com/filak/MTW-MeSH/blob/master/docs/docker-legacy-upgrade.md).
-The remaining deployment notes below describe legacy setups.
+## Upgrade or maintain an installation
 
-# Deployment
+To move a legacy installation to MTW 1.8.0, use the
+[Windows](https://github.com/filak/MTW-MeSH/blob/master/docs/windows-legacy-upgrade.md) or
+[Docker](https://github.com/filak/MTW-MeSH/blob/master/docs/docker-legacy-upgrade.md) upgrade guide.
+Migrate a copy of the old database and keep the original for recovery.
 
-## Docker
+For routine backups, recovery and validation, follow
+[native maintenance](https://github.com/filak/MTW-MeSH/blob/master/docs/operations.md) or
+[Docker operations](https://github.com/filak/MTW-MeSH/blob/master/docs/docker.md#back-up-and-restore-the-complete-installation).
+The [management CLI reference](https://github.com/filak/MTW-MeSH/blob/master/docs/cli.md) lists commands and supported inputs.
 
-This Docker is **usable up to the MTW 1.7.7 version** - https://github.com/Inserm-IST/MTW-MeSH-Docker - big thanks to [@JulienBacquart](https://github.com/JulienBacquart)
+## Publish a translation
 
-For the current Docker installation, see [Docker installation and operations](https://github.com/filak/MTW-MeSH/blob/master/docs/docker.md).
-
-## Windows
-
-See [Windows installation and operations](https://github.com/filak/MTW-MeSH/blob/master/docs/windows.md).
+Review the [RDF model](RDF-MTW-Data-model) to interpret translated terms
+and custom concepts. Use the [SKOS workflow](SKOS-Workflow) to prepare a
+vocabulary for browsing in Skosmos.
 
 # Support
 

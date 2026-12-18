@@ -1,50 +1,49 @@
-# MeSH RDF
+# MeSH annual updates
 
-Use [Translation and approval workflow](Translation-and-approval-workflow) for
-editorial readiness. The operational sequence below describes legacy deployments.
-Use [native RDF tasks](https://github.com/filak/MTW-MeSH/blob/master/docs/rdf.md#annual-update)
-or [Docker operations](https://github.com/filak/MTW-MeSH/blob/master/docs/docker.md#update-annual-rdf)
-for the update procedure and [maintenance and recovery](https://github.com/filak/MTW-MeSH/blob/master/docs/operations.md)
-for recovery.
-Keep the previous RDF storage when updating. Follow the repository procedure.
+Each year, replace the English MeSH release and carry forward the translation.
+Keep the management database so the team can review earlier decisions and audit
+history. Complete any required [application upgrade](https://github.com/filak/MTW-MeSH/blob/master/docs/operations.md#upgrade-an-installation)
+before changing the MeSH year.
 
-1. Download the official MeSH RDF dataset https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#get-the-official-mesh-rdf-dataset
+## Close the current year
 
-2. **ALWAYS** perform the checks and resolve any issues in MTW - ie. duplicates, locks, pending changes etc.
+1. [Review publication readiness](Translation-and-approval-workflow#check-publication-readiness).
+   Resolve pending proposals, duplicate terms and unexpected locks.
+2. Save the year's required exports, such as UMLS TSV, MARC and statistics.
+   For a linked vocabulary, see the [SKOS workflow](SKOS-Workflow).
+3. Review the [UMLS change reports](#umls-data-exports) and select the
+   [new English source and inactive records](Loading-MeSH-datasets#review-inactive-records).
+   Identify records that need an editorial decision.
 
-3. **Export required output files from MTW** - ie. **UMLS TSV**, MARC file, stats etc. - for SKOS export see [SKOS-Workflow](https://github.com/filak/MTW-MeSH/wiki/SKOS-Workflow)
+## Carry translations forward
 
-4. **BACKUP** your <**mesh**> dataset using Fuseki interface
+Follow the [native annual update](https://github.com/filak/MTW-MeSH/blob/master/docs/rdf.md#annual-update) or
+[Docker annual update](https://github.com/filak/MTW-MeSH/blob/master/docs/docker.md#update-annual-rdf). Stop writers and
+Fuseki for a consistent backup. Keep the complete backup and previous storage
+for rollback. Use the portable backup's `translation.nt.gz` with the new English
+release. If you have only a [full Fuseki backup](https://github.com/filak/MTW-MeSH/blob/master/docs/rdf.md#standalone-fuseki-update-from-a-full-backup),
+the update can extract MTW translation predicates from its default graph.
 
-5. Extract the translation from the backup using **mesh-nt2trx** tool - run:
+Loading RDF and changing the MTW app's year are separate steps. The
+[year update](https://github.com/filak/MTW-MeSH/blob/master/docs/cli.md#commands) records the year history and clears
+derived caches. Keep the target language and namespace consistent.
 
-        mesh-nt2trx %FUSEKI_BASE%/backups/mesh_YYYY-MM-DD_....nq.gz
+## Check the new year before editing
 
-6. **Stop MTW Server and MTW Worker services**
+1. Review `missing-source.tsv` with the team. Compare unexpected references with
+   deleted descriptors, inactive records and custom concepts.
+2. [Validate the installation](https://github.com/filak/MTW-MeSH/blob/master/docs/operations.md#validate-before-enabling-writes).
+   Confirm the year, language and translation coverage. Check tree browsing,
+   search in both languages, audit history and sample exports.
+3. Once the dataset and year are confirmed, ask a manager or administrator to
+   reset the initial statistics in **Manage**. Use this baseline to track progress.
 
-7. Go to your <**FUSEKI_DATA_DIR**> and DELETE the <**mesh**> directories under datatabases and indexes dirs
+## UMLS Data exports
 
-8. **Update MTW config file**  for new target year/period
-
-    <MTW_HOME_DIR>/instance/conf/mtw.ini
-
-9. Follow the steps in [Import the RDF datasets](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets)
-
-10. Clear the MTW cache - delete all files in *instance/cache*
-
-11. Start MTW Server and MTW Worker services
-
-12. **Reset the Initial stats in Manage dashboard**
-
-# UMLS Data exports
-
-NLM Bethesda distributes the UMLS MeSH change reports for annual review.
-
-For better understanding all the data changes it is recommended to upload some of the files to Google Drive sheets and share it with the translating team.
-
-1. Create a sheet in your Google Drive - ie. **MeSH_UMLS_YYYY**
-
-2. Upload the files into lists:
+Compare the NLM change reports with the translation before the update. A shared
+workbook helps reviewers record decisions and divide the work. Create one sheet
+per report in a workbook such as `MeSH_UMLS_YYYY`. The examples below include
+columns for links, translations and review notes.
 
 - deleted_mh.txt => **MH_Deleted** list
 - new_mh.txt => **MH_New** list
@@ -63,9 +62,9 @@ For better understanding all the data changes it is recommended to upload some o
 
       DescriptorUI;ConceptUI;Language;Term Type;String;TermUI;ScopeNote;Tree;Change Type;Browser;MTW;TrxScopeNote;TrxNotes
 
-## Functions (Fx) for additional columns
+### Functions (Fx) for additional columns
 
-Add filters - Data > Add filter
+Enable column filters. Replace the sample MTW host and path with your installation’s public URL. The formulas use the descriptor identifier in column A.
 
 - Browser
 
@@ -75,7 +74,7 @@ Add filters - Data > Add filter
 
       =HYPERLINK(CONCAT("https://YOUR-MTW-INSTANCE-HOST/mtw/search/dui:",A2),"mtw")
 
-# Translation strategy
+## Translation strategy
 
 You can use the following strategy to prioritize the work on the translation (in combination with the [MTW Dashboard](https://raw.githubusercontent.com/filak/MTW-MeSH/master/docs/screenshots/mtw-man-intro.png)):
 

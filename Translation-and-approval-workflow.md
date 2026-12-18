@@ -75,5 +75,7 @@ for publication.
 
 Use [MeSH Annual Updates](MeSH-Annual-Updates) for annual change review and
 [SKOS Workflow](SKOS-Workflow) for publication in SKOS.
-Keep operational installation, backup, update, and recovery procedures in the
-matching version's repository documentation.
+For an annual release, save the approved exports before the year changes.
+After the update, [check the new year](MeSH-Annual-Updates#check-the-new-year-before-editing)
+with the operator. Compare missing references with the change reports before
+the team resumes editing.
