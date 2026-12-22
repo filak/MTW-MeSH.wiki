@@ -1,53 +1,60 @@
-# MeSH RDF
+# MeSH annual updates
 
-1. Download the official MeSH RDF dataset https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#get-the-official-mesh-rdf-dataset
+Each year, replace the English MeSH release and carry forward the translation.
+Keep the management database so the team can review earlier decisions and audit
+history. Complete any required [application upgrade](https://github.com/filak/MTW-MeSH/blob/master/docs/operations.md#upgrade-an-installation)
+before changing the MeSH year.
 
-2. **ALWAYS** perform the checks and resolve any issues in MTW - ie. duplicates, locks, pending changes etc.
+## Close the current year
 
-3. **Export required output files from MTW** - ie. **UMLS TSV**, MARC file, stats etc. - for SKOS export see [SKOS-Workflow](https://github.com/filak/MTW-MeSH/wiki/SKOS-Workflow)
+1. [Review publication readiness](Translation-and-approval-workflow#check-publication-readiness).
+   Resolve pending proposals, duplicate terms and unexpected locks.
+2. Save the year's required exports, such as UMLS TSV, MARC and statistics.
+   For a linked vocabulary, see the [SKOS workflow](SKOS-Workflow).
+3. Review the [UMLS change reports](#umls-data-exports) and select the
+   [new English source and inactive records](Loading-MeSH-datasets#review-inactive-records).
+   Identify records that need an editorial decision.
 
-4. **BACKUP** your <**mesh**> dataset using Fuseki interface
+## Carry translations forward
 
-5. Extract the translation from the backup using **mesh-nt2trx** tool - run:
-    
-        mesh-nt2trx %FUSEKI_BASE%/backups/mesh_YYYY-MM-DD_....nq.gz
+Follow the [native annual update](https://github.com/filak/MTW-MeSH/blob/master/docs/rdf.md#annual-update) or
+[Docker annual update](https://github.com/filak/MTW-MeSH/blob/master/docs/docker.md#update-annual-rdf). Stop writers and
+Fuseki for a consistent backup. Keep the complete backup and previous storage
+for rollback. Use the portable backup's `translation.nt.gz` with the new English
+release. If you have only a [full Fuseki backup](https://github.com/filak/MTW-MeSH/blob/master/docs/rdf.md#standalone-fuseki-update-from-a-full-backup),
+the update can extract MTW translation predicates from its default graph.
 
-6. **Stop MTW Server and MTW Worker services**
+Loading RDF and changing the MTW app's year are separate steps. The
+[year update](https://github.com/filak/MTW-MeSH/blob/master/docs/cli.md#commands) records the year history and clears
+derived caches. Keep the target language and namespace consistent.
 
-7. Go to your <**FUSEKI_DATA_DIR**> and DELETE the <**mesh**> directories under datatabases and indexes dirs
+## Check the new year before editing
 
-8. **Update MTW config file**  for new target year/period
+1. Review `missing-source.tsv` with the team. Compare unexpected references with
+   deleted descriptors, inactive records and custom concepts.
+2. [Validate the installation](https://github.com/filak/MTW-MeSH/blob/master/docs/operations.md#validate-before-enabling-writes).
+   Confirm the year, language and translation coverage. Check tree browsing,
+   search in both languages, audit history and sample exports.
+3. Once the dataset and year are confirmed, ask a manager or administrator to
+   reset the initial statistics in **Manage**. Use this baseline to track progress.
 
-    <MTW_HOME_DIR>/instance/conf/mtw.ini 
+## UMLS Data exports
 
-9. Follow the steps in [Import the RDF datasets](https://github.com/filak/MTW-MeSH/wiki/Loading-MeSH-datasets#import-the-rdf-datasets)
-
-10. Clear the MTW cache - delete all files in *instance/cache*
-
-11. Start MTW Server and MTW Worker services
-
-12. **Reset the Initial stats in Manage dashboard**
-
-# UMLS Data exports
-
-NML Bethesda distributes the UMLS MeSH exports as CSV text files usually in autumn.
-
-For better understanding all the data changes it is recommended to upload some of the files to Google Drive sheets and share it with the translating team.
-
-1. Create a sheet in your Google Drive - ie. **MeSH_UMLS_YYYY**
-
-2. Upload the files into lists:
+Compare the NLM change reports with the translation before the update. A shared
+workbook helps reviewers record decisions and divide the work. Create one sheet
+per report in a workbook such as `MeSH_UMLS_YYYY`. The examples below include
+columns for links, translations and review notes.
 
 - deleted_mh.txt => **MH_Deleted** list
 - new_mh.txt => **MH_New** list
 
       DescriptorUI;ConceptUI;Language;Term Type;String;TermUI;ScopeNote;Tree;Change Type;Browser;MTW;TrxTerm;TrxNotes;TrxScopeNote
-      
-- conceptUI_diff.txt => **Concepts_Changes** - after adding [Fx columns](https://github.com/filak/MTW-MeSH/wiki/MeSH-Annual-Updates/_edit#functions-fx-for-additional-columns) select values for **TermType** filter: **MH, PEP, ET**
+
+- conceptUI_diff.txt => **Concepts_Changes** - after adding [Fx columns](#functions-fx-for-additional-columns) select values for **TermType** filter: **MH, PEP, ET**
 
       DescriptorUI;ConceptUI;Language;Term Type;String;ScopeNote;Change Type;Browser;MTW;TrxTerm;TrxNotes
 
-- changed_marked.txt => **MH_Changed** list - after adding [Fx columns](https://github.com/filak/MTW-MeSH/wiki/MeSH-Annual-Updates/_edit#functions-fx-for-additional-columns) select values for **ChangeType** filter: **UPDATED_MH, UPDATED_MH/UPDATED_ScopeNote, UPDATED_ScopeNote, DELETED_ROW, NEW_ROW**
+- changed_marked.txt => **MH_Changed** list - after adding [Fx columns](#functions-fx-for-additional-columns) select values for **ChangeType** filter: **UPDATED_MH, UPDATED_MH/UPDATED_ScopeNote, UPDATED_ScopeNote, DELETED_ROW, NEW_ROW**
 
       DescriptorUI;ConceptUI;Language;Term Type;String;TermUI;ScopeNote;Tree;Change Type;Browser;MTW;TrxTerm;TrxNotes
 
@@ -55,9 +62,9 @@ For better understanding all the data changes it is recommended to upload some o
 
       DescriptorUI;ConceptUI;Language;Term Type;String;TermUI;ScopeNote;Tree;Change Type;Browser;MTW;TrxScopeNote;TrxNotes
 
-## Functions (Fx) for additional columns
+### Functions (Fx) for additional columns
 
-Add filters - Data > Add filter
+Enable column filters. Replace the sample MTW host and path with your installation’s public URL. The formulas use the descriptor identifier in column A.
 
 - Browser
 
@@ -67,9 +74,9 @@ Add filters - Data > Add filter
 
       =HYPERLINK(CONCAT("https://YOUR-MTW-INSTANCE-HOST/mtw/search/dui:",A2),"mtw")
 
-# Translation strategy
+## Translation strategy
 
-You can use the following strategy to prioritize the work on the translation (in combination with the [MTW Dashboard](https://raw.githubusercontent.com/filak/MTW-MeSH/master/screenshots/mtw-man-intro.png)):
+You can use the following strategy to prioritize the work on the translation (in combination with the [MTW Dashboard](https://raw.githubusercontent.com/filak/MTW-MeSH/master/docs/screenshots/mtw-man-intro.webp)):
 
 1. MH_New - Term Type MH - translate main heading term (and scope note if applicable)
 2. MH_New - Term Type PEP - translate terms
